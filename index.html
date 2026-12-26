@@ -1957,6 +1957,7 @@ img {
     <div id="popup"></div>
     <div id="toast" role="status"></div>
   </main>
+    <script src="bridge/rusted-core.js"></script>
   <script>
 "use strict";
 
@@ -2119,7 +2120,7 @@ const col = (p) => p % W;
 const row = (p) => Math.floor(p / W);
 const mirror = (p) => W * H - 1 - p;
 const around = (p) => [p - W, p + 1, p + W, p - 1].filter((q) => q >= 0 && q < W * H && distance(p, q) === 1);
-const distance = (p, q) => Math.abs(col(p) - col(q)) + Math.abs(row(p) - row(q));
+const distance = (p, q) => window.RustedCore?.distance(p, q) ?? Math.abs(col(p) - col(q)) + Math.abs(row(p) - row(q));
 const sign = (p) => String.fromCharCode(65 + col(p)) + (row(p) + 1);
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const rosterCost = (list) => list.reduce((s, k) => s + units[k].cost, 0);
@@ -2127,8 +2128,8 @@ const living = (s, t) => [...s.pieces.values()].filter((u) => u.team === t && u.
 const troops = (s, t) => living(s, t).filter((u) => !u.fixed);
 const tile = (s, p) => s.board[row(p)][col(p)];
 const pieceAt = (s, p) => s.pieces.get(s.spaces.get(p));
-const entryCost = (s, p) => (tile(s, p) === "~" ? 2 : 1);
-const onBoard = (p) => Number.isInteger(p) && p >= 0 && p < W * H;
+const entryCost = (s, p) => window.RustedCore?.entryCost(tile(s, p)) ?? (tile(s, p) === "~" ? 2 : 1);
+const onBoard = (p) => window.RustedCore?.onBoard(p) ?? (Number.isInteger(p) && p >= 0 && p < W * H);
 const base = (s, t) => s.forts[t];
 function deploy(s, team, kind, p) {
   const cells = kind === "castle" ? [p, p + 1, p + W, p + W + 1] : [p];
@@ -2365,9 +2366,10 @@ function shot(s, u, p, q) {
   const cfg = units[u.kind],
     dist = shotDistance(u, p, q);
   // Cannons use an indirect circular firing zone; other troops need a straight, clear ray.
-  if (u.kind === "gun") return dist >= cfg.min && dist <= cfg.max;
+  if (u.kind === "gun") return dist >= cfg.min && dist <= cfg.max && window.RustedCore?.isInShotLine("gun", p, q);
   if (col(p) !== col(q) && row(p) !== row(q)) return false;
   if (dist < cfg.min || dist > cfg.max) return false;
+  if (!window.RustedCore?.isInShotLine(u.kind, p, q)) return false;
   const delta = (q - p) / dist;
   for (let a = p + delta; a !== q; a += delta) {
     if (tile(s, a) === "^" || (a !== u.p && s.spaces.has(a))) return false;
@@ -2381,7 +2383,8 @@ function attackOption(s, u, v, from = u.p) {
   const basePower = v.fixed && u.kind === "gun" ? units.gun.siege : ["archer", "rider"].includes(u.kind) && v.fixed ? 1 : units[u.kind].power;
   const charge = u.kind === "rider" && !v.fixed && u.moved >= 2 ? 2 : 0;
   const rage = u.kind === "boss" && u.enraged ? 1 : 0;
-  const damage = Math.max(1, basePower + u.boost + charge + rage);
+  const damage = window.RustedCore?.attackDamage(u.kind, v.fixed, u.moved, u.boost, u.kind === "boss" && u.enraged)
+    ?? Math.max(1, basePower + u.boost + charge + rage);
   return { type: "attack", id: u.id, to: q, target: v.id, damage, charge, rage, cost: 0 };
 }
 function attackReason(s, u, v) {
@@ -2510,10 +2513,16 @@ function setPosition(s, u, p) {
   s.spaces.set(p, u.id);
 }
 function hurt(s, u, amount) {
-  const absorbed = Math.min(u.shield || 0, amount);
-  const dealt = Math.max(0, amount - absorbed);
-  if (!u.fixed) u.shield = Math.max(0, (u.shield || 0) - absorbed);
-  u.hp = Math.max(0, u.hp - dealt);
+  const result = window.RustedCore?.applyDamage(u.hp, u.shield || 0, amount, u.fixed)
+    ?? {
+      absorbed: Math.min(u.shield || 0, amount),
+      dealt: Math.max(0, amount - Math.min(u.shield || 0, amount)),
+      hp: Math.max(0, u.hp - Math.max(0, amount - Math.min(u.shield || 0, amount))),
+      shield: u.fixed ? u.shield || 0 : Math.max(0, (u.shield || 0) - Math.min(u.shield || 0, amount)),
+    };
+  u.hp = result.hp;
+  u.shield = result.shield;
+  const { absorbed, dealt } = result;
   if (u.hp === 0) {
     for (const p of u.cells) s.spaces.delete(p);
     s.pieces.delete(u.id);
