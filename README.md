@@ -4,6 +4,20 @@
 
 《锈铁王冠》是一款浏览器回合制策略战棋游戏。玩家部署剑士、弓箭手、攻城炮、骑兵、治疗师等兵种，在草地、河流、岩浆、山壁和技能盒组成的棋盘上移动、攻击、使用技能并争夺大本营。
 
+## 完整交付包
+
+仓库保留了原始的单文件网页与拆分版交付内容。完整交付资料位于 [`delivery/`](delivery/)：
+
+- `delivery/index.html`、`css/` 和 `js/`：拆分源码版页面
+- `delivery/dist/锈铁王冠.html`：可直接双击运行的单文件发行版
+- `delivery/server.js`：零第三方依赖的 HTTP 静态托管与 WebSocket 局域网联机服务器
+- `delivery/assets/`：图片、音频、字体、图标、背景和字体许可
+- `delivery/poster/A1_Poster.html`：A1 展示海报
+- `delivery/docs/`：关卡自测记录与期末汇报 PPT
+- `delivery/tools/check.js`：Node.js 前端与服务器语法检查
+
+交付包说明、联机协议、素材来源、课程知识点与验证记录见 [`delivery/README.md`](delivery/README.md)。
+
 ## 操作与目标
 
 - 点击蓝方单位，再点击绿色移动格、红色攻击目标或技能目标。
@@ -33,6 +47,7 @@ tests/                  CMake/CTest 原生测试与测试入口
 docs/                   架构、构建、玩法和模块说明
 config/                 原生、WASM 和项目配置
 scripts/                原生构建、WASM 构建和本地服务器脚本
+delivery/               完整拆分版、发行版、联机服务器、海报和汇报资料
 CMakeLists.txt          CMake 主构建入口
 build_native.bat        Windows 原生测试入口
 build_wasm.bat          Windows Emscripten 构建入口
@@ -65,7 +80,7 @@ PowerShell：
 2. 浏览器访问 `http://localhost:8000/`。
 3. 没有预编译 WASM 时运行 `build_wasm.bat`；也可先运行原生测试验证核心。
 4. 页面加载失败时会使用 JavaScript 备用规则，不删除原有网页体验。
-5. 当前仓库未包含联机服务器实现；联机房间功能需要单独部署 `/ws` 服务。
+5. 联机拆分版服务器位于 `delivery/server.js`；在该目录运行 `npm start` 后通过终端显示的地址进入。
 
 原生测试入口：
 

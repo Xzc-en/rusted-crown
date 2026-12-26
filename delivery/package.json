@@ -1,0 +1,13 @@
+{
+  "name": "the-rusted-crown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《锈铁王冠》CS101A Final Project —— 回合制战棋游戏与局域网联机服务器",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node tools/check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
