@@ -61,7 +61,9 @@ npm run check     # 或 node tools/check.js，检查 server.js 与全部 js/*.js
 ├─ package.json              # npm start / npm run check
 ├─ dist/锈铁王冠.html         # C++ 平衡版单文件发行版（双击可玩）
 ├─ poster/A1_Poster.html     # A1 竖版展示海报（浏览器打印为 A1 PDF）
-└─ docs/                     # 关卡自测记录、汇报与说明材料
+├─ core/                     # C++ 核心、WASM、构建配置与核心测试
+├─ docs/                     # 关卡自测记录、汇报与说明材料
+└─ CMakeLists.txt             # 原生 C++ 测试与模块构建入口
 ```
 
 ## 3. 玩法概要

@@ -18,7 +18,6 @@ add_executable(rusted_crown_tests
 )
 target_include_directories(rusted_crown_tests PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/../include
 )
 target_link_libraries(rusted_crown_tests PRIVATE rusted_crown_core)
 add_test(NAME rusted_crown_tests COMMAND rusted_crown_tests)
