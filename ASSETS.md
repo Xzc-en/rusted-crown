@@ -1,8 +1,8 @@
 # Asset manifest
 
-The HTML loads assets by basename from `assets/` unless `window.PACK` supplies an override. The attached source included no separate asset files; this is the complete filename inventory inferred from the current `index.html`, not a claim that the files are present.
+The supplied `assets.zip` has been extracted to `assets/`. All 42 filenames embedded in `index.html` as `window.PACK` entries have matching files in that directory. The archive also included `ice.svg`, which is preserved but is not referenced by the current page.
 
-## Required PNG files
+## PNG files
 
 | File | Use |
 |---|---|
@@ -17,6 +17,7 @@ The HTML loads assets by basename from `assets/` unless `window.PACK` supplies a
 | `assets/guard0.png`, `assets/guard1.png` | Base guard art; also used as the base for several generated unit sprites |
 | `assets/gun0.png`, `assets/gun1.png` | Base siege-gun art |
 | `assets/helmet.png` | Unit/UI icon |
+| `assets/hill.png` | Included in the embedded pack; not referenced elsewhere in the current HTML |
 | `assets/ice.png` | Freeze-skill icon |
 | `assets/potionRed.png` | Healing icon |
 | `assets/scroll.png` | Guide icon |
@@ -54,3 +55,8 @@ The HTML loads assets by basename from `assets/` unless `window.PACK` supplies a
 - `assets/win.wav`
 
 The audio loader builds these paths from the track/effect keys referenced in the source.
+
+## Other supplied files
+
+- `assets/brush.woff2` and `assets/cinzel.ttf` — standalone font files; the page also embeds these fonts directly in its CSS.
+- `assets/ice.svg` — supplemental vector asset included in the archive; the current HTML does not reference it.
