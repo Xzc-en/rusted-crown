@@ -1,0 +1,3 @@
+# Keep browser markup out of GitHub's detected-language summary.
+*.html linguist-detectable=false
+*.htm linguist-detectable=false
