@@ -1,0 +1,12 @@
+{
+  "name": "Rusted Crown",
+  "board": {
+    "width": 10,
+    "height": 8
+  },
+  "targets": [
+    "browser",
+    "native-core",
+    "webassembly"
+  ]
+}
