@@ -15,6 +15,7 @@
 - `delivery/poster/A1_Poster.html`：A1 展示海报
 - `delivery/docs/`：关卡自测记录与期末汇报 PPT
 - `delivery/tools/check.js`：Node.js 前端与服务器语法检查
+- 根页面 `index.html` 与 `delivery/dist/锈铁王冠.html` 已更新为交付附件中的「C++ 平衡版」单文件游戏
 
 交付包说明、联机协议、素材来源、课程知识点与验证记录见 [`delivery/README.md`](delivery/README.md)。
 
