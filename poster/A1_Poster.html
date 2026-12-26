@@ -1,180 +1,57 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<title>锈铁王冠 · A1 展示海报</title>
-<style>
-@font-face { font-family: Cinzel; src: url(../assets/cinzel.ttf); }
-@font-face { font-family: Brush; src: url(../assets/brush.woff2); }
-@page { size: 594mm 841mm; margin: 0; }
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: #e9e2d2; }
-.poster {
-  width: 594mm; height: 841mm; position: relative; overflow: hidden;
-  background: #0e1a2b; color: #f7e9c8;
-  font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
-  -webkit-print-color-adjust: exact; print-color-adjust: exact;
-}
-.poster::before {
-  content: ""; position: absolute; inset: 0;
-  background: url(../assets/valley.png) center/cover no-repeat;
-  opacity: .16; pointer-events: none;
-}
-.poster::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 50% 8%, #24436b55, transparent 55%), linear-gradient(180deg, #0b1528ee 0%, #102138f2 55%, #0a1322fa 100%);
-}
-.inner { position: relative; z-index: 2; height: 100%; padding: 26px 54px 28px; display: flex; flex-direction: column; gap: 20px; }
-.gold { color: #f2ca80; }
-.muted { color: #b4c5cf; }
-.hero {
-  position: relative; border: 3px solid #a8824a; border-radius: 10px; overflow: hidden;
-  height: 500px; background: url(../assets/dawn.png) center/cover no-repeat;
-  box-shadow: 0 18px 50px #0008;
-}
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b1528ee 0%, #0b1528b8 52%, #0b152855 100%); }
-.hero-content { position: relative; z-index: 1; height: 100%; padding: 44px 56px; display: flex; flex-direction: column; justify-content: center; }
-.kicker { font-family: Cinzel, serif; letter-spacing: .22em; color: #f2ca80; font-size: 24px; }
-h1 { font-family: Brush, "Songti SC", serif; font-size: 128px; line-height: 1.05; margin: 14px 0 6px; color: #fff3d5; text-shadow: 0 6px 24px #000a; letter-spacing: .06em; }
-.en { font-family: Cinzel, serif; font-size: 38px; letter-spacing: .18em; color: #f2ca80; }
-.tagline { margin-top: 22px; font-size: 30px; max-width: 1220px; line-height: 1.55; color: #e6dcc5; }
-.crown { position: absolute; right: 58px; top: 50%; transform: translateY(-50%); width: 260px; height: 260px; object-fit: contain; filter: drop-shadow(0 10px 30px #000a); }
-.badges { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
-.badge { border: 2px solid #a8824a; background: #162b46cc; border-radius: 999px; padding: 10px 26px; font-size: 24px; color: #ffecb3; }
-.section { border: 2px solid #a8824a88; background: #162a43d9; border-radius: 10px; padding: 22px 30px; }
-.section h2 { margin: 0 0 14px; font-size: 36px; color: #f2ca80; letter-spacing: .08em; display: flex; align-items: center; gap: 14px; }
-.section h2 small { font-family: Cinzel, serif; font-size: 17px; letter-spacing: .16em; color: #8fb2cf; font-weight: normal; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-p { margin: 0 0 10px; font-size: 25px; line-height: 1.55; }
-ul { margin: 0; padding-left: 34px; font-size: 24px; line-height: 1.6; }
-li { margin-bottom: 6px; }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.step { background: #0e1d32; border: 1px solid #a8824a66; border-radius: 8px; padding: 16px 18px; }
-.step b { display: block; color: #f2ca80; font-size: 26px; margin-bottom: 8px; }
-.step span { font-size: 22px; line-height: 1.45; color: #e2e8ee; }
-.units { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-.unit { background: #0e1d32; border: 1px solid #a8824a66; border-radius: 8px; padding: 14px; text-align: center; }
-.unit img { width: 84px; height: 84px; image-rendering: pixelated; object-fit: contain; }
-.unit b { display: block; font-size: 27px; color: #fff3d5; margin: 6px 0 4px; }
-.unit .cost { color: #f2ca80; font-size: 22px; }
-.unit .desc { font-size: 20px; line-height: 1.4; color: #b4c5cf; margin-top: 6px; }
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; font-size: 22px; line-height: 1.45; }
-.skills b { color: #74e6bc; }
-.terrain { font-size: 22px; line-height: 1.7; color: #dbe6ee; }
-.chapters { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
-.ch { background: #0e1d32; border-top: 4px solid #f2ca80; border-radius: 6px; padding: 10px 8px; min-height: 116px; }
-.ch .num { font-family: Cinzel, serif; color: #f2ca80; font-size: 20px; }
-.ch b { display: block; font-size: 21px; margin: 4px 0; color: #fff3d5; }
-.ch span { font-size: 18px; color: #b4c5cf; }
-.ds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 22px; line-height: 1.45; }
-.ds b { color: #73cffc; }
-.footer { margin-top: auto; border-top: 2px solid #a8824a; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 20px; color: #b4c5cf; }
-.footer strong { color: #fff3d5; font-size: 24px; }
-@media print { html, body { background: #fff; } .poster { box-shadow: none; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>锈铁王冠 · A1 展示海报</title>
+  <style>
+    @page {
+      size: 594mm 841mm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #101829;
+    }
+
+    .poster {
+      width: 594mm;
+      min-height: 841mm;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #101829;
+    }
+
+    .poster img {
+      width: 594mm;
+      height: 841mm;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    @media print {
+      html,
+      body,
+      .poster {
+        width: 594mm;
+        height: 841mm;
+        background: #101829;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="poster">
-  <div class="inner">
-    <header class="hero">
-      <div class="hero-content">
-        <div class="kicker">CS101A(H) · FINAL PROJECT · 2025 FALL</div>
-        <h1>锈铁王冠</h1>
-        <div class="en">THE RUSTED CROWN</div>
-        <div class="tagline">反抗军升起蓝旗，在 10×8 棋盘上以五兵种与九张战术牌攻破锈铁王国七座要塞，让王冠落下。</div>
-        <div class="badges">
-          <span class="badge">回合制战棋</span>
-          <span class="badge">七章剧情战役</span>
-          <span class="badge">同屏 / 局域网联机</span>
-          <span class="badge">原生 Web · 双击即玩</span>
-        </div>
-      </div>
-      <img class="crown" src="../assets/crown.png" alt="王冠">
-    </header>
-
-    <div class="two">
-      <section class="section">
-        <h2>如何玩法 <small>HOW TO PLAY</small></h2>
-        <div class="steps">
-          <div class="step"><b>① 编队布阵</b><span>100 金招募最多 4 名士兵，在大本营 4 格内自由调整开局站位。</span></div>
-          <div class="step"><b>② 移动与交战</b><span>每回合共享 6 点移动力；河流耗 2 点、山壁阻挡视线、岩浆灼伤 2 点。</span></div>
-          <div class="step"><b>③ 技能与增援</b><span>开局手牌 + 地图技能盒提供 9 种战术牌，可增援、治疗、冰冻与策反。</span></div>
-          <div class="step"><b>④ 破营取胜</b><span>限定回合内击毁敌方大本营或全歼敌军；回合耗尽按战绩结算。</span></div>
-        </div>
-      </section>
-      <section class="section">
-        <h2>模式与现场试玩 <small>MODES</small></h2>
-        <ul>
-          <li><b>单人战役</b>：七章依次解锁，含开场 10 步光圈引导、剧情与首领狂暴。</li>
-          <li><b>同屏对战</b>：双方各 100 金编队，轮流指挥，随机先手。</li>
-          <li><b>局域网联机</b>：四位房间码、服务器抛硬币、权威状态同步、120 秒断线重连。</li>
-          <li><b>排行榜</b>：按通关速度、大本营与小营地耐久、兵力保存计分。</li>
-        </ul>
-        <p class="muted" style="margin-top:10px;font-size:22px">现场试玩提示：选择「本机账号」即可直接开放全部七关；第一章跟随金色光圈完成教学，也可随时跳过或重看。</p>
-      </section>
-    </div>
-
-    <section class="section">
-      <h2>五兵种 · 各司其职 <small>UNITS</small></h2>
-      <div class="units">
-        <div class="unit"><img src="../assets/shield.png" alt=""><b>剑士</b><div class="cost">20 金 · 5 生命</div><div class="desc">近战伤害 1，便宜的卡位肉盾</div></div>
-        <div class="unit"><img src="../assets/archer0.png" alt=""><b>弓箭手</b><div class="cost">30 金 · 4 生命</div><div class="desc">直线 1–4 格，对士兵 3 伤害</div></div>
-        <div class="unit"><img src="../assets/gun0.png" alt=""><b>攻城炮</b><div class="cost">40 金 · 3 生命</div><div class="desc">圆形 2–5 格抛射，建筑 4 伤害</div></div>
-        <div class="unit"><img src="../assets/sword.png" alt=""><b>骑兵</b><div class="cost">40 金 · 6 生命</div><div class="desc">先移动 2 格再攻击，+2 冲锋伤害</div></div>
-        <div class="unit"><img src="../assets/potionRed.png" alt=""><b>治疗师</b><div class="cost">30 金 · 4 生命</div><div class="desc">首次移动后自与邻友 +2 生命</div></div>
-      </div>
-    </section>
-
-    <div class="two">
-      <section class="section">
-        <h2>九种战术牌 <small>SKILL CARDS</small></h2>
-        <div class="skills">
-          <div><b>火攻</b> 敌兵 2 伤害</div><div><b>治疗</b> 友军 +3 生命</div><div><b>强化</b> 下次攻击 +2</div>
-          <div><b>支援</b> 部署新兵</div><div><b>弃暗投明</b> 策反敌兵</div><div><b>护盾</b> 抵挡 2 点伤害</div>
-          <div><b>战地维修</b> 建筑 +3 耐久</div><div><b>冰冻</b> 敌兵停摆一回合</div><div><b>烈焰轰击</b> 3×3 范围 2 伤害</div>
-        </div>
-      </section>
-      <section class="section">
-        <h2>地形与动态事件 <small>TERRAIN &amp; EVENTS</small></h2>
-        <div class="terrain">
-          <b class="gold">草地</b> 耗 1 移动力　·　<b class="gold">河流 ~</b> 耗 2、攻城炮禁行<br>
-          <b class="gold">山壁 ^</b> 阻挡通行与直线射击　·　<b class="gold">岩浆 L</b> 进入 -2 生命<br>
-          <b class="gold">技能盒 C</b> 踩上开启随机战术牌<br>
-          增援波次、随机宝箱、末段回合<b class="gold">风暴</b>、Boss 半血<b class="gold">狂暴</b>、双层城门与破城锤护送，令每关都有独特解法。
-        </div>
-      </section>
-    </div>
-
-    <section class="section">
-      <h2>七章王冠之路 <small>CAMPAIGN</small></h2>
-      <div class="chapters">
-        <div class="ch"><div class="num">I</div><b>边境哨站</b><span>8 回合 · 新手引导</span></div>
-        <div class="ch"><div class="num">II</div><b>锈铁关税卡</b><span>10 回合 · 河流</span></div>
-        <div class="ch"><div class="num">III</div><b>灰烬矿镇</b><span>12 回合 · 重甲</span></div>
-        <div class="ch"><div class="num">IV</div><b>王都外城</b><span>12 回合 · 风暴</span></div>
-        <div class="ch"><div class="num">V</div><b>锈铁王座</b><span>14 回合 · Boss</span></div>
-        <div class="ch"><div class="num">VI</div><b>双层城门</b><span>14 回合 · 破门</span></div>
-        <div class="ch"><div class="num">VII</div><b>破城锤护送</b><span>14 回合 · 护送</span></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>与数据结构 H 的关联 <small>ALGORITHMS</small></h2>
-      <div class="ds">
-        <div><b>双索引哈希表</b>：id→棋子 与 格号→id 互补维护，O(1) 查询占位与 2×2 大本营多格映射</div>
-        <div><b>带权图 + MinHeap + Dijkstra</b>：80 格 4-邻域图，河流边权 2，计算可达域与最优路径</div>
-        <div><b>栈式路径回溯</b>：push + reverse 还原路径，驱动移动预览与逐格动画插值</div>
-        <div><b>有界插入排序 + 加权随机 AI</b>：Top-24 动作表，按局势评分并保留难度梯度</div>
-        <div><b>有限状态机与不变式</b>：全部操作经 options 枚举、commit 统一合法性校验</div>
-        <div><b>序列化与状态同步</b>：localStorage 分玩家存档；WebSocket 权威局面快照与断线恢复</div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div><strong>第八组 · 赵嘉萱、许子宸</strong><br>上海科技大学 CS101A(H) 2025Fall Final Project</div>
-      <div style="text-align:right">素材：CraftPix.net / Ravenmore / OpenGameArt（CC0·CC BY 3.0·OGA-BY 3.0）· 字体 Ma Shan Zheng &amp; Cinzel（SIL OFL 1.1）<br>原生 HTML / CSS / JavaScript · 联机服务器零第三方依赖 · 开源与 AI 使用声明见汇报末页</div>
-    </footer>
-  </div>
-</div>
+  <main class="poster" aria-label="锈铁王冠展示海报">
+    <img src="rusted-crown-poster.png" alt="锈铁王冠 A1 展示海报">
+  </main>
 </body>
 </html>
