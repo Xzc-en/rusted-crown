@@ -2,12 +2,53 @@
   "name": "the-rusted-crown",
   "version": "1.0.0",
   "private": true,
+  "author": "Xzc-en",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xzc-en/rusted-crown.git"
+  },
   "description": "《锈铁王冠》CS101A Final Project —— 回合制战棋游戏与局域网联机服务器",
+  "main": "desktop/main.cjs",
   "scripts": {
     "start": "node server.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "desktop": "electron .",
+    "package:windows": "electron-builder --win zip --x64 --publish never",
+    "package:macos": "electron-builder --mac zip --universal --publish never",
+    "package:linux": "electron-builder --linux zip --x64 --publish never"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.xzc.rustedcrown",
+    "productName": "锈铁王冠",
+    "asar": true,
+    "directories": {
+      "output": "release-dist"
+    },
+    "files": [
+      "desktop/**",
+      "dist/锈铁王冠.html",
+      "package.json"
+    ],
+    "artifactName": "Rusted-Crown-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "executableName": "Rusted-Crown",
+      "signAndEditExecutable": false,
+      "target": ["zip"]
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "target": ["zip"]
+    },
+    "linux": {
+      "category": "Game",
+      "target": ["zip"]
+    }
   }
 }

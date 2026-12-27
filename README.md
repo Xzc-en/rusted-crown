@@ -12,6 +12,12 @@ CS101A(H) 2025Fall Final Project —— 一款基于原生 HTML / CSS / JavaScri
 
 也可以从源码目录运行：打开 `server.js` 提供的本地地址（见下文），或直接以浏览器打开 `index.html`（此时联机按钮会提示需要启动服务器）。
 
+### 桌面便携版（Windows / macOS / Linux）
+
+从 [GitHub Releases](https://github.com/Xzc-en/rusted-crown/releases/tag/desktop-v1.0.0) 下载对应系统的 `Rusted-Crown-*.zip`，解压后直接启动程序，无需打开浏览器或运行安装向导。包内包含桌面运行时；界面沿用现有游戏，游戏本身无需联网。首次运行时，系统可能提示该应用尚未签名。
+
+桌面包提供 Windows x64、macOS Universal 和 Linux x64；局域网联机仍需单独启动项目中的 `server.js`，该服务器不包含在便携包内。
+
 ### 联机对战（局域网两人）
 
 需要 Node.js >= 18，**无需 `npm install`**（服务器零第三方依赖）：
