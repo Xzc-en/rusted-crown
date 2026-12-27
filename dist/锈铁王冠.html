@@ -3673,6 +3673,7 @@ let returnDialog = "";
 let visualTimer = 0;
 let motion = null;
 let openingGuide = null;
+let guideBaseline = null;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function setTrack(key) {
@@ -4422,7 +4423,7 @@ function help() {
     "help",
     `<h2>作战指南</h2><div class="read">
     <p><b>胜利目标</b>　在限定回合内击毁敌方大本营（8 点耐久）即可获胜；我方全灭、大本营被毁或回合耗尽则失败。双人可破营或全歼对方取胜。</p>
-    <p><b>回合与操作</b>　每个我方回合限时 30 秒，共享 6 点移动力，敌方随后行动。点士兵或左侧卡片选人：青色格移动、红色格攻击、黄色格碰撞；点目标格预览，再点一次或按「确认」执行，右键取消。每名战斗兵种每回合可免费攻击一次。治疗师无普攻，首次普通移动后为自己和正交相邻友军恢复 2 血。</p>
+    <p><b>回合与操作</b>　每个我方回合限时 30 秒（第一关开场引导期间全程不计时，引导中的操作仅作演示，结束或跳过后恢复默认站位），共享 6 点移动力，敌方随后行动。点士兵或左侧卡片选人：青色格移动、红色格攻击、黄色格碰撞；点目标格预览，再点一次或按「确认」执行，右键取消。每名战斗兵种每回合可免费攻击一次。治疗师无普攻，首次普通移动后为自己和正交相邻友军恢复 2 血。</p>
     <p><b>地形</b>　草地每格耗 1 点移动力；河流每格耗 2 点，攻城炮不能进入；山壁阻挡通行和直线射击；岩浆进入时失去 2 点生命。</p>
     <p><b>兵种图鉴</b>　初始布阵距己方大本营最近一格，按横竖步数计。攻城炮限 2 格，其余兵种限 4 格。弓手贴身伤害 2，远射伤害 3。</p><div class="unit-guide">${playableUnits.map((kind) => '<div class="unit-guide-item">' + unitRoleIcon(kind) + "<b>" + units[kind].name + "</b>" + unitStats(kind) + "</div>").join("")}</div>
     <p><b>碰撞</b>　与周围八格内任一方向的敌兵碰撞（上下左右、斜向皆可），消耗对方所在格的移动力，双方各受 1 点伤害，敌兵沿同方向被击退 1 格（落点被挡住时无法碰撞）。治疗师也可碰撞。进入岩浆额外扣 2 血。</p>
@@ -4443,7 +4444,7 @@ function help() {
     <p><b>特殊关卡</b>　VI 双层城门：先击毁两座城门，大本营才会解除保护。VII 破城锤：护送破城锤抵达 ▼ 会立即轰击大本营 4 点，之后每个我方回合开始时再轰 2 点；它被毁也不影响常规攻城。</p>
     <p><b>首领与风暴</b>　铁冠统帅生命降到一半后狂暴：获得 2 点护盾、震击周围一格敌兵，之后攻击 +1。最后 2 回合（第一关无风暴，第五关 4 回合）风暴来袭：双方士兵每 30 秒失去 1 点生命，营地和城门不受影响。</p>
     <p><b>评分与玩家 ID</b>　通关、速度、大本营、小营地、兵力各 20 分，合计 100 分（S≥90 / A≥80 / B≥70 / C）。首页左上角可创建或切换玩家 ID。「本机账号」开放全部七关、保存本地通关标记但不参与排名；普通玩家 ID 按各自实际通关记录解锁关卡，并以最佳成绩参与排行榜。</p></div>
-    <div class="actions">${!duel && !online.active && currentLevel === 0 && screen === "battle" ? button("guideRestart", "重看战场引导") : ""}${button("close", "明白了", "primary")}</div>`,
+    <div class="actions">${!duel && !online.active && currentLevel === 0 && screen === "battle" && game && !game.ended && game.turn === 0 ? button("guideRestart", "重看战场引导") : ""}${button("close", "明白了", "primary")}</div>`,
     "wide",
   );
 }
@@ -4565,9 +4566,10 @@ function faction(t) {
 function begin() {
   const opening =
     !duel && !online.active && currentLevel === 0 && openingUnits.every((kind) => rosters[0].includes(kind));
-  openingGuide = opening ? { step: 0 } : null;
   game = makeGame(currentLevel, duel, rosters, nextFirst, deploymentPositions);
   if (!connected(game)) throw new Error("关卡通路无效");
+  openingGuide = opening ? { step: 0 } : null;
+  guideBaseline = opening ? cloneGameData(packGame(game)) : null;
   resetSelection();
   lastNotice = "";
   noticeTime = 0;
@@ -4590,7 +4592,7 @@ function begin() {
         <div id="effects"></div><div id="hint"></div>
       </div>
       <div class="side">
-        <section class="box turnbox"><div class="row"><span id="turnName"></span><span class="num" id="turnTime"></span></div><div class="turn-caption">本回合倒计时 · 归零自动结束</div>
+        <section class="box turnbox"><div class="row"><span id="turnName"></span><span class="num" id="turnTime"></span></div><div class="turn-caption" id="turnCaption">本回合倒计时 · 归零自动结束</div>
         <div class="row movement"><span>共享移动力</span><b id="moveCount"></b></div><div class="pips" id="pips"></div></section>
         <section id="command" class="box command"></section>
         <section id="cards" class="box skillbox"></section>
@@ -4644,7 +4646,7 @@ function begin() {
               "</span></div>",
           )
           .join("") +
-        "</div><p>四个战斗兵种已免费上场。进入战场后，跟随<b>金色光圈与箭头</b>逐步学习；阅读说明时回合计时暂停，也可以随时跳过。</p>";
+        "</div><p>四个战斗兵种已免费上场。进入战场后，跟随<b>金色光圈与箭头</b>逐步学习；引导全程暂停回合计时，引导中的操作仅作演示；完成或跳过后会恢复默认站位并开始倒计时，也可以随时跳过。</p>";
     }
     if (currentLevel === 5) {
       title = "VI · 双层城门";
@@ -4667,6 +4669,20 @@ function begin() {
       "wide",
     );
   }
+}
+const cloneGameData = (data) =>
+  typeof structuredClone === "function" ? structuredClone(data) : JSON.parse(JSON.stringify(data));
+function saveGuideBaseline() {
+  guideBaseline = game ? cloneGameData(packGame(game)) : null;
+}
+function restoreGuideBaseline(keep = false) {
+  if (!game || !guideBaseline) return false;
+  game = unpackGame(cloneGameData(guideBaseline));
+  if (!keep) guideBaseline = null;
+  resetSelection();
+  motion = null;
+  lastTick = performance.now();
+  return true;
 }
 function openingStep() {
   if (!openingGuide || !game) return null;
@@ -4788,7 +4804,7 @@ function openingStep() {
     ...baseStep,
     icon: "✓",
     title: "引导完成，开始攻城！",
-    text: "让剑士挡在前面、攻城炮在后面拆营、骑兵绕后冲锋。忘记规则时随时点右下角图标；现在由你指挥四兵种攻破哨站。",
+    text: "引导中的移动仅作演示，正式开战时所有士兵会回到默认站位。让剑士挡在前面、攻城炮在后面拆营、骑兵绕后冲锋；忘记规则时随时点右下角图标，现在由你指挥四兵种攻破哨站。",
     final: true,
   };
 }
@@ -4824,9 +4840,7 @@ function renderOpeningGuide() {
     ? '<span class="coach-wait">完成操作后<br>自动进入下一步</span>'
     : button("guideNext", step.final ? "开始攻城" : "下一步", "primary");
   el.innerHTML =
-    '<div class="coach-progress"><span>开场引导 · ' +
-    (step.action ? "操作时恢复计时" : "阅读时暂停计时") +
-    "</span><span>" +
+    '<div class="coach-progress"><span>开场引导 · 全程暂停计时</span><span>' +
     (openingGuide.step + 1) +
     ' / 10</span></div><div class="coach-main"><div class="coach-symbol">' +
     step.icon +
@@ -5036,8 +5050,8 @@ function renderBattle() {
           .join("") +
         "</div>"
       : '<div class="empty">每 30 秒出现技能盒<br>75% 技能 · 25% 陷阱</div>');
-  $("#end").disabled = !humanTurn();
-  $("#end").textContent = "提前结束本回合　›";
+  $("#end").disabled = !humanTurn() || Boolean(openingGuide);
+  $("#end").textContent = openingGuide ? "开场引导中 · 暂不计时　›" : "提前结束本回合　›";
   renderCommand();
   updateClock();
   updateHint();
@@ -5211,11 +5225,14 @@ function updateClock() {
   if (screen !== "battle") return;
   const total = chapters[currentLevel].rounds;
   const left = roundsLeft(game);
+  const guidePaused = Boolean(openingGuide);
   $("#clock").textContent = pad(left);
   $(".clock").classList.toggle("storm", stormActive(game));
-  $("#turnTime").textContent = String(Math.ceil(game.turnTime)) + "s";
-  $("#turnTime").style.color = game.turnTime <= 5 ? "var(--red)" : "";
-  $(".turnbox").classList.toggle("urgent", game.turnTime <= 5);
+  $("#turnTime").textContent = guidePaused ? "暂停" : String(Math.ceil(game.turnTime)) + "s";
+  $("#turnTime").style.color = guidePaused ? "var(--gold)" : game.turnTime <= 5 ? "var(--red)" : "";
+  $(".turnbox").classList.toggle("urgent", !guidePaused && game.turnTime <= 5);
+  const caption = $("#turnCaption");
+  if (caption) caption.textContent = guidePaused ? "开场引导中 · 暂停计时，结束后开始倒计时" : "本回合倒计时 · 归零自动结束";
   const storm = stormRounds(game);
   const roundLabel = "第 " + game.round + " / " + total + " 回合";
   const stormText = !storm
@@ -5697,22 +5714,31 @@ function dispatch(id) {
       break;
     case "guideNext":
       if (openingGuide && !openingStep()?.action) {
-        if (openingStep()?.final) openingGuide = null;
-        else openingGuide.step++;
+        if (openingStep()?.final) {
+          openingGuide = null;
+          restoreGuideBaseline();
+          notify("开场引导完成 · 已恢复默认站位，回合计时开始");
+        } else openingGuide.step++;
         lastTick = performance.now();
         renderBattle();
       }
       break;
     case "guideSkip":
-      openingGuide = null;
+      if (openingGuide) {
+        openingGuide = null;
+        restoreGuideBaseline();
+        notify("已跳过引导 · 已恢复默认站位，回合计时开始");
+      }
       lastTick = performance.now();
       renderBattle();
       break;
     case "guideRestart":
-      if (!duel && !online.active && currentLevel === 0 && screen === "battle") {
+      if (!duel && !online.active && currentLevel === 0 && screen === "battle" && game && !game.ended && game.turn === 0) {
         closeModal();
-        resetSelection();
+        if (openingGuide && guideBaseline) restoreGuideBaseline(true);
+        else saveGuideBaseline();
         openingGuide = { step: 0 };
+        resetSelection();
         lastTick = performance.now();
         renderBattle();
       }
@@ -5751,6 +5777,10 @@ function dispatch(id) {
       cancelAction();
       break;
     case "end":
+      if (openingGuide) {
+        notify("开场引导中不计时，请先完成或跳过引导");
+        break;
+      }
       if (humanTurn()) endTurn();
       break;
     case "again":
@@ -5877,7 +5907,8 @@ function frameTick(now) {
   const onlineGuest = online.active && !online.host;
   const onlineSuspended = online.active && !online.peer;
   const hostMenuTick = online.active && online.host && dialog !== "coin";
-  const openingPaused = Boolean(openingGuide && !openingStep()?.action);
+  // 开场引导期间全程冻结回合计时（含“选择/移动”操作步骤），引导完成或跳过后才开始倒计时
+  const openingPaused = Boolean(openingGuide);
   if (
     screen === "battle" &&
     !game.ended &&
