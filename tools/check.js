@@ -5,10 +5,10 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
-const files = ["server.js", ...fs.readdirSync(path.join(root, "js"))
+const files = ["server.js", ...fs.readdirSync(path.join(root, "game", "js"))
   .filter((f) => f.endsWith(".js"))
   .sort()
-  .map((f) => path.join("js", f))];
+  .map((f) => path.join("game", "js", f))];
 
 for (const rel of files) {
   execFileSync(process.execPath, ["--check", path.join(root, rel)], { stdio: "inherit" });

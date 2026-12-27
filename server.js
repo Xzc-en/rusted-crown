@@ -3,7 +3,7 @@
  * 《锈铁王冠》联机服务器（零第三方依赖）
  *
  * 职责：
- *   1. 托管拆分后的静态游戏文件（index.html / css / js / assets）
+ *   1. 托管 game/ 中拆分后的静态游戏文件（index.html / css / js / assets）
  *   2. 提供 WebSocket 房间服务：房间码、编队校验、服务器抛硬币、
  *      房主状态同步、掉线 120 秒重连
  *
@@ -19,7 +19,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, "game");
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || "0.0.0.0";
 const RECONNECT_MS = 120000;

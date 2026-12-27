@@ -10,17 +10,17 @@ CS101A(H) 2025Fall Final Project —— 一款基于原生 HTML / CSS / JavaScri
 
 直接双击 `dist/锈铁王冠.html`（单文件发行版，全部素材与字体已内嵌），无需安装任何依赖。
 
-也可以从源码目录运行：打开 `server.js` 提供的本地地址（见下文），或直接以浏览器打开 `index.html`（此时联机按钮会提示需要启动服务器）。
+也可以从源码目录运行：打开 `server.js` 提供的本地地址（见下文），或直接以浏览器打开 `game/index.html`（此时联机按钮会提示需要启动服务器）。
 
 ### 桌面便携版（Windows / macOS / Linux）
 
-从 [GitHub Releases](https://github.com/Xzc-en/rusted-crown/releases/tag/desktop-v1.0.0) 下载对应系统的 `Rusted-Crown-*.zip`，解压后直接启动程序，无需打开浏览器或运行安装向导。包内包含桌面运行时；界面沿用现有游戏，游戏本身无需联网。首次运行时，系统可能提示该应用尚未签名。
+从 [GitHub Releases](https://github.com/Xzc-en/rusted-crown/releases/tag/desktop-v1.0.1) 下载对应系统的 `Rusted-Crown-*.zip`，解压后直接启动程序，无需打开浏览器或运行安装向导。包内包含桌面运行时；界面沿用现有游戏，游戏本身无需联网。首次运行时，系统可能提示该应用尚未签名。
 
 桌面包提供 Windows x64、macOS Universal 和 Linux x64；局域网联机仍需单独启动项目中的 `server.js`，该服务器不包含在便携包内。
 
 ### 手机版（手机浏览器）
 
-打开仓库根目录的 `锈铁王冠-手机版.html`，这是针对触屏与手机屏幕优化的版本，字体、图片、音效均内嵌在 HTML 中。手机访问时，在电脑上启动 `node server.js`，并用手机浏览器打开启动信息中显示的电脑局域网地址，再访问 `/锈铁王冠-手机版.html`。手机端支持单人战役和同屏对战，不提供局域网联机入口；这是一份手机网页，不是 APK 或 iOS 安装包。
+从 [手机版 Release](https://github.com/Xzc-en/rusted-crown/releases/tag/mobile-v1.0.0) 下载 HTML，或打开源码 `game/锈铁王冠-手机版.html`。这是针对触屏与手机屏幕优化的版本，字体、图片、音效均内嵌在 HTML 中。手机访问时，在电脑上启动 `node server.js`，并用手机浏览器打开启动信息中显示的电脑局域网地址，再访问 `/锈铁王冠-手机版.html`。手机端支持单人战役和同屏对战，不提供局域网联机入口；这是一份手机网页，不是 APK 或 iOS 安装包。
 
 ### 联机对战（局域网两人）
 
@@ -53,28 +53,16 @@ PORT=9000 node server.js
 npm run check     # 或 node tools/check.js，检查 server.js 与全部 js/*.js 语法
 ```
 
-## 2. 目录结构
+## 2. 文件整理
 
-```
-项目根目录/
-├─ index.html                # C++ 平衡版单文件游戏入口
-├─ css/style.css             # 全部界面样式（字体与背景图引用 assets/）
-├─ js/
-│  ├─ 00_pack.js             # window.PACK 资源路径映射 + window.OFL 字体授权全文
-│  ├─ 01_core.js             # 常量、七章关卡数据、局面状态机、Dijkstra/BFS、commit 结算
-│  ├─ 02_ai.js               # Top-24 有界插入排序 + 加权随机 AI 决策
-│  ├─ 03_render.js           # Canvas 棋盘、单位/地形绘制、路径与动画插值
-│  └─ 04_ui.js               # 菜单、编队布阵、开场引导、排行榜、联机客户端、音效与主控循环
-├─ assets/                   # 游戏资源、字体、背景、icon 与 OFL 授权文本
-├─ server.js                 # 零依赖 HTTP 静态托管 + WebSocket 房间服务器
-├─ tools/check.js            # 跨平台语法检查脚本
-├─ package.json              # npm start / npm run check
-├─ dist/锈铁王冠.html         # C++ 平衡版单文件发行版（双击可玩）
-├─ poster/A1_Poster.html     # A1 竖版展示海报（浏览器打印为 A1 PDF）
-├─ core/                     # C++ 核心、WASM、构建配置与核心测试
-├─ docs/                     # 关卡自测记录、汇报与说明材料
-└─ CMakeLists.txt             # 原生 C++ 测试与模块构建入口
-```
+| 位置 | 内容 |
+|---|---|
+| `game/` | 浏览器源码版和手机版；`css/`、`js/` 是界面和逻辑，`assets/` 是图片/字体/音效，`core/` 与 `bridge/` 是 C++/WASM 核心及桥接 |
+| `desktop/` | Electron 桌面窗口启动代码 |
+| `dist/` | 可直接打开的单文件浏览器发行版 |
+| `docs/` | 技术说明、测试记录，以及 `presentation/` 中的汇报 PPT 和海报 |
+| `tools/` | JS 检查和 Windows、原生 C++、WASM 构建脚本 |
+| 根目录配置 | `server.js` 联机/静态服务器；`package.json` 和锁文件的桌面打包配置；`CMakeLists.txt` 的 C++ 构建入口 |
 
 ## 3. 玩法概要
 
@@ -84,7 +72,7 @@ npm run check     # 或 node tools/check.js，检查 server.js 与全部 js/*.js
 - **技能牌**：火攻、治疗、强化、支援、弃暗投明、护盾、战地维修、冰冻、烈焰轰击，共 9 种，通过开局手牌与地图技能盒获得。
 - **地形**：草地、河流（耗 2 移动力、炮禁行）、山壁（阻挡通行与直线射击）、岩浆（进入损失 2 生命）、技能盒。
 - **关卡特色**：镜像对称地图、周期性增援波次、随机宝箱、末段回合风暴、Boss 半血狂暴、双层城门保护、破城锤护送。
-- **容错与引导**：第一章 10 步金色光圈开场引导（阅读时暂停计时，可跳过或重看）、单人战役最多 20 步悔棋（工具栏「↶」/ 暂停菜单 / `Ctrl+Z`）、「帮助」面板、进度与成绩本地存档；「本机账号」下全部七关直接开放，不计入排行榜，便于展示与试玩。
+- **容错与引导**：第一章 10 步金色光圈开场引导（阅读时暂停计时，可跳过或重看）、「帮助」面板、进度与成绩本地存档；「本机账号」下全部七关直接开放，不计入排行榜，便于展示与试玩。
 
 ## 4. 与数据结构 H 课程知识的对应
 
@@ -123,7 +111,7 @@ npm run check     # 或 node tools/check.js，检查 server.js 与全部 js/*.js
 | 图标 | Ravenmore：Fantasy Icon Pack（ravenmore.itch.io / OpenGameArt） | CC BY 3.0 | 按比例缩放 |
 | 配乐 | RandomMind "The Bard's Tale"；Eldritch Grim "Epic March Loop"（OpenGameArt） | CC0 | 转换音频格式 |
 | 音效 | SubspaceAudio：512 Sound Effects（OpenGameArt） | CC0 | 转换音频格式 |
-| 字体 | Ma Shan Zheng（中文子集）、Cinzel | SIL OFL 1.1 | 内嵌子集并附授权全文（`assets/OFL-LICENSES.txt`、`brush-OFL.txt`、`cinzel-OFL.txt`） |
+| 字体 | Ma Shan Zheng（中文子集）、Cinzel | SIL OFL 1.1 | 内嵌子集并附授权全文（`game/assets/OFL-LICENSES.txt`、`game/assets/brush-OFL.txt`、`game/assets/cinzel-OFL.txt`） |
 | 代码 | 原生 HTML/CSS/JS，MinHeap、Dijkstra、BFS 与 AI 依课程教材自行实现 | 小组原创 | 无第三方前端运行库；联机服务器亦为零依赖 |
 
 完整来源链接见游戏内「制作与素材」页及汇报 PPT 末页。
@@ -134,7 +122,7 @@ npm run check     # 或 node tools/check.js，检查 server.js 与全部 js/*.js
 
 ## 8. 验证记录
 
-- `npm run check`：server.js 与 5 个前端脚本语法检查通过；拼接后无跨文件重复顶层声明。
+- `npm run check`：server.js 与 `game/js/` 下 5 个前端脚本语法检查通过；拼接后无跨文件重复顶层声明。
 - 联机协议端到端测试：静态托管、创建/加入房间、编队校验与准备、选关与随机先手、动作转发与权威状态同步、掉线可重连通知、120 秒内恢复战局与状态、主动离开——全部通过。
 - 关卡连通性、数值一致性与现场试玩清单见 `docs/关卡自测记录.md`。
-- A1 展示海报：`poster/A1_Poster.html`（594×841 mm 竖版）。用浏览器打开后「打印 → 纸张 A1、缩放 100%、边距无、勾选背景图形」即可输出 A1 PDF 或直接打印。
+- A1 展示海报：`docs/presentation/poster/A1_Poster.html`（594×841 mm 竖版）。用浏览器打开后「打印 → 纸张 A1、缩放 100%、边距无、勾选背景图形」即可输出 A1 PDF 或直接打印。

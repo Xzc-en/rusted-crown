@@ -6,18 +6,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(rusted_crown_core
-    core/src/board.cpp
-    core/src/combat.cpp
+    game/core/src/board.cpp
+    game/core/src/combat.cpp
 )
 target_include_directories(rusted_crown_core PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/core/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/game/core/include
 )
 
 enable_testing()
-add_subdirectory(core/tests)
+add_subdirectory(game/core/tests)
 
 if(EMSCRIPTEN)
-    add_executable(rusted-crown-core core/src/wasm_api.cpp)
+    add_executable(rusted-crown-core game/core/src/wasm_api.cpp)
     target_link_libraries(rusted-crown-core PRIVATE rusted_crown_core)
     target_link_options(rusted-crown-core PRIVATE
         "SHELL:-s WASM=1"
@@ -30,6 +30,6 @@ if(EMSCRIPTEN)
     set_target_properties(rusted-crown-core PROPERTIES
         OUTPUT_NAME "rusted-core"
         SUFFIX ".js"
-        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/core"
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/game/core"
     )
 endif()
