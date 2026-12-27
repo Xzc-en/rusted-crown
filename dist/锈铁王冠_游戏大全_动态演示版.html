@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《锈铁王冠》游戏大全 · 动态演示版</title>
+<style>
+:root{
+  --navy:#13263d;
+  --navy-2:#1d3d61;
+  --ink:#1f2735;
+  --body:#3c4250;
+  --muted:#756e61;
+  --gold:#a67630;
+  --gold-2:#c79a52;
+  --gold-soft:#ecd9b4;
+  --paper:#f8f4ec;
+  --paper-2:#fffdf9;
+  --line:#e6dccb;
+  --line-2:#d9ccb5;
+  --green:#3f7a5a;
+  --clay:#b04d3b;
+  --blue:#2e628f;
+  --radius:16px;
+  --shadow:0 18px 40px -26px rgba(48,35,12,.35);
+  --font:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --kai:"Kaiti SC","KaiTi","STKaiti","Songti SC",serif;
+  --geo:Georgia,"Times New Roman",serif;
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{
+  margin:0;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;
+  background:
+    radial-gradient(1100px 520px at 8% 0%, #fdf9f1 0%, rgba(253,249,241,0) 62%),
+    radial-gradient(900px 520px at 100% 30%, #f6eedf 0%, rgba(246,238,223,0) 60%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:#e9d3a8;color:#1c2b40}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+img,svg{display:block}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- 顶部进度与导航 ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,#b9873d,#efc97c);box-shadow:0 0 8px rgba(214,164,88,.6);transition:width .1s linear}
+.topbar{position:fixed;left:0;right:0;top:0;height:62px;z-index:80;display:flex;align-items:center;color:#f4ecdc;transition:background .3s,color .3s,box-shadow .3s,backdrop-filter .3s}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topbar.solid{background:rgba(248,244,236,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line),0 12px 30px -24px rgba(30,20,5,.4)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;font-size:14.5px;white-space:nowrap}
+.brand svg{width:24px;height:18px;color:#e2bd7d}
+.topbar.solid .brand svg{color:var(--gold)}
+.tb-mid{font-size:13px;letter-spacing:.08em;color:currentColor;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-mid b{color:#e7c384;font-weight:700;margin-right:6px}
+.topbar.solid .tb-mid b{color:var(--gold)}
+.menu-btn{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(244,236,220,.35);font-size:13px;letter-spacing:.12em;transition:.25s;white-space:nowrap}
+.topbar.solid .menu-btn{border-color:var(--line-2);color:var(--navy)}
+.menu-btn:hover{border-color:var(--gold-2);color:#f0cd90}
+.topbar.solid .menu-btn:hover{color:var(--gold);background:#fffaf0}
+.menu-btn i{display:inline-block;width:14px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;position:relative}
+.menu-btn i::after{content:"";position:absolute;left:0;right:0;top:3.2px;height:1.5px;background:currentColor}
+
+/* ---------- 右侧章节点 ---------- */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:4px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:5px 0;color:var(--muted)}
+.dots a span{font-size:12px;letter-spacing:.06em;opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap;background:rgba(255,253,249,.92);padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.dots a i{width:8px;height:8px;border-radius:50%;background:#d3c6b0;transition:.25s;flex:none}
+.dots a:hover span{opacity:1;transform:none}
+.dots a:hover i{background:var(--gold)}
+.dots a.on i{background:var(--navy);transform:scale(1.35)}
+.dots a.on span{opacity:.9;transform:none;color:var(--navy);font-weight:700}
+.dark-on .dots a.on i{background:#f0c987}
+.dark-on .dots a span{background:rgba(18,35,55,.92);color:#f2e7d2;border-color:rgba(240,201,135,.3)}
+
+/* ---------- 目录遮罩 ---------- */
+.ovl{position:fixed;inset:0;z-index:100;background:rgba(9,19,32,.95);backdrop-filter:blur(10px);color:#f4ead7;display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ovl.open{opacity:1;visibility:visible}
+.ovl-inner{width:100%;max-width:980px;max-height:100%;overflow:auto}
+.ovl-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;border-bottom:1px solid rgba(236,217,180,.22);padding-bottom:16px}
+.ovl-head p{font-size:13px;letter-spacing:.28em;color:#d8b477}
+.ovl-head h2{font-size:26px;letter-spacing:.1em;font-weight:800;color:#fbf2e0;margin-top:4px}
+.ovl-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(236,217,180,.35);display:grid;place-items:center;font-size:18px;color:#f1e0c0;transition:.25s}
+.ovl-close:hover{background:#e7c384;color:#13263d;border-color:#e7c384}
+.ovl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 36px}
+.ovl-grid a{display:flex;align-items:baseline;gap:16px;padding:13px 6px;border-bottom:1px solid rgba(236,217,180,.12);transition:.25s}
+.ovl-grid a em{font-style:normal;font-family:var(--geo);font-size:15px;color:#c79a52;letter-spacing:.06em}
+.ovl-grid a span{font-size:19px;letter-spacing:.04em;color:#f1e7d4}
+.ovl-grid a:hover{padding-left:16px;background:linear-gradient(90deg,rgba(231,195,132,.12),rgba(231,195,132,0));border-color:rgba(236,217,180,.4)}
+.ovl-grid a:hover span{color:#ffe9c0}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f7eedc;text-align:center;padding:110px 24px 80px;
+  background:
+    radial-gradient(900px 540px at 78% 10%, rgba(197,146,74,.22) 0%, rgba(197,146,74,0) 62%),
+    radial-gradient(760px 520px at 12% 80%, rgba(44,92,134,.32) 0%, rgba(44,92,134,0) 65%),
+    linear-gradient(165deg,#183350 0%,#122740 45%,#0c1c30 100%);
+}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(230,205,160,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(230,205,160,.35) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%)}
+.hero-crown{position:absolute;right:-130px;top:54%;width:min(500px,50vw);transform:translateY(-50%);color:#e7c384;opacity:.085;pointer-events:none;animation:float 11s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-50%) rotate(-2deg)}50%{transform:translateY(-54%) rotate(2deg)}}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.embers span{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#ffdda0 0%,rgba(255,170,70,.55) 45%,rgba(255,170,70,0) 72%);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.85}100%{transform:translate3d(var(--dx,20px),-108vh,0) scale(1.05);opacity:0}}
+.hero-inner{position:relative;z-index:2;max-width:820px}
+.hero-kicker{font-size:13.5px;letter-spacing:.34em;color:#d9b679;margin-bottom:26px}
+.hero-kicker::before,.hero-kicker::after{content:"";display:inline-block;width:38px;height:1px;background:rgba(217,182,121,.55);vertical-align:middle;margin:0 14px}
+.hero-title{font-size:clamp(56px,9vw,108px);line-height:1.06;font-weight:800;letter-spacing:.1em;padding-left:.1em;color:#fbf3e2;text-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero-sub{margin-top:18px;font-size:clamp(21px,2.5vw,30px);letter-spacing:.2em;color:#f0cf95;font-weight:600}
+.hero-sub .pill{display:inline-block;vertical-align:middle;margin-left:12px;padding:4px 14px;border:1px solid rgba(240,207,149,.5);border-radius:999px;font-size:13px;letter-spacing:.16em;color:#f3d9a9;background:rgba(240,207,149,.08)}
+.hero-en{margin-top:22px;font-family:var(--geo);font-size:13px;letter-spacing:.52em;color:#c9a871;padding-left:.52em}
+.hero-tag{margin:30px auto 0;max-width:660px;font-size:16.5px;line-height:2;color:#d9d2c2}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:999px;font-size:15px;letter-spacing:.14em;font-weight:700;transition:.28s;border:1px solid transparent}
+.btn.primary{background:linear-gradient(135deg,#d7a85d,#b9833a);color:#152238;box-shadow:0 16px 34px -16px rgba(214,163,84,.7)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 38px -14px rgba(214,163,84,.85)}
+.btn.ghost{border-color:rgba(240,214,168,.45);color:#f0dcb8}
+.btn.ghost:hover{border-color:#e7c384;color:#ffe9c0;transform:translateY(-2px)}
+.hero-meta{position:absolute;left:0;right:0;bottom:26px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.12em;color:#a9a292}
+.hero-meta b{font-weight:600;color:#cfc5b0}
+.scroll-cue{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:1.5px solid rgba(230,205,160,.45);border-radius:12px;display:flex;justify-content:center;padding-top:6px}
+.scroll-cue i{width:3px;height:8px;border-radius:2px;background:#e7c384;animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+
+/* ---------- 章节通用 ---------- */
+.chapter{position:relative;padding:98px 0 86px;scroll-margin-top:0}
+.chapter + .chapter{border-top:1px solid rgba(214,201,178,.45)}
+.chapter.tint{background:linear-gradient(180deg,rgba(242,235,222,.55),rgba(242,235,222,0))}
+.ch-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:44px;max-width:920px}
+.ch-num{font-family:var(--geo);font-size:clamp(40px,5vw,60px);line-height:.95;font-weight:700;color:#dcc394;letter-spacing:-.02em;padding-top:4px;flex:none;min-width:66px}
+.ch-title{font-size:clamp(28px,3.6vw,40px);line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:.03em;margin-bottom:12px}
+.lede{font-size:18px;line-height:1.95;color:#49505e;max-width:790px}
+.sub{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;color:var(--navy);letter-spacing:.03em;margin:54px 0 18px}
+.sub::before{content:"";width:6px;height:21px;border-radius:3px;background:linear-gradient(180deg,#d0a45e,#a67630);flex:none}
+.sub small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.06em;margin-left:6px}
+.prose p{font-size:16.5px;line-height:1.95;color:var(--body);margin-bottom:12px;max-width:880px}
+.prose p:last-child{margin-bottom:0}
+.hl{color:var(--navy);font-weight:700}
+.callout{position:relative;margin-top:26px;padding:18px 22px 18px 24px;background:#fdf7e9;border:1px solid #ecdfc4;border-left:4px solid var(--gold-2);border-radius:10px;font-size:15.5px;line-height:1.9;color:#564b39;max-width:880px}
+.callout b{color:#7c571c}
+.note{font-size:14.5px;color:var(--muted);line-height:1.85}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s,border-color .28s}
+.card.hoverable:hover{transform:translateY(-4px);border-color:#d9bd90;box-shadow:0 24px 44px -24px rgba(48,35,12,.45)}
+
+/* ---------- 01 玩法 ---------- */
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mode{padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.mode-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#f4ead6;color:#9b6c26;border:1px solid #ead8b5}
+.mode-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mode h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.03em}
+.mode p{font-size:14.5px;line-height:1.85;color:#515767}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:4px}
+.step{position:relative;padding:20px 18px 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 24px -22px rgba(48,35,12,.4)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-11px;top:29px;width:8px;height:8px;border-top:2px solid #d2b27c;border-right:2px solid #d2b27c;transform:rotate(45deg)}
+.step em{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#f3d9a9;font-style:normal;font-family:var(--geo);font-size:13px;font-weight:700;margin-bottom:10px}
+.step h4{font-size:16.5px;font-weight:800;color:var(--navy);margin-bottom:6px;letter-spacing:.04em}
+.step p{font-size:14px;line-height:1.8;color:#555c6b}
+
+/* ---------- 02 故事时间线 ---------- */
+.timeline{position:relative;max-width:920px;padding-left:36px}
+.timeline::before{content:"";position:absolute;left:9px;top:14px;bottom:16px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(199,154,82,0),#c79a52 5%,#c79a52 95%,rgba(199,154,82,0))}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-33px;top:25px;width:16px;height:16px;border-radius:50%;background:#fffaf0;border:2px solid #c79a52;box-shadow:0 0 0 4px rgba(248,244,236,.95);z-index:2;transition:background .25s,transform .25s}
+.tl-item:hover::before{background:#e7c384;transform:scale(1.12)}
+.tl-card{padding:20px 26px 19px;position:relative;transition:border-color .25s,transform .25s,box-shadow .25s}
+.tl-item:hover .tl-card{border-color:#d9bd90;transform:translateX(4px)}
+.tl-kicker{font-size:12.5px;letter-spacing:.16em;color:#a8874f;margin-bottom:3px}
+.tl-kicker em{font-style:normal;color:#8c7c63;letter-spacing:.08em;margin-left:4px}
+.tl-card h3{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:.06em;margin-bottom:7px}
+.tl-card .story{font-size:16px;line-height:1.88;color:#3e4554}
+.tl-card .after{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-2);font-size:14.6px;line-height:1.8;color:#7b715f}
+.tl-card .after::before{content:"胜利之后　";color:#a67630;font-weight:700;letter-spacing:.08em}
+
+/* ---------- 03 规则 ---------- */
+.turn-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.turn-card{grid-column:span 2;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.turn-card.wide{grid-column:span 3}
+.turn-top{display:flex;align-items:center;gap:12px}
+.turn-top h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.05em}
+.turn-card p{font-size:14.8px;line-height:1.85;color:#4c5361}
+.seal{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--kai);font-size:20px;font-weight:700;line-height:1;color:#fff8ea;background:var(--seal,#8a6417);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 8px 14px -8px rgba(50,35,10,.55)}
+.deflist{margin-top:4px;max-width:920px}
+.deflist .row{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;padding:15px 4px;border-bottom:1px dashed var(--line-2);align-items:baseline}
+.deflist .row:first-child{border-top:1px dashed var(--line-2)}
+.deflist dt{font-weight:800;color:var(--navy);font-size:15.5px;letter-spacing:.08em}
+.deflist dd{margin:0;color:var(--body);font-size:15.5px;line-height:1.85}
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vs-card{padding:24px 26px}
+.vs-card h3{font-size:17.5px;font-weight:800;color:var(--navy);letter-spacing:.04em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.vs-card h3 i{width:8px;height:8px;border-radius:50%;background:var(--gold-2);display:inline-block}
+.vs-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px dashed var(--line-2);font-size:15px;line-height:1.85;color:var(--body)}
+.vs-tag{display:inline-grid;place-items:center;height:24px;border-radius:6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-top:4px}
+.vs-tag.win{background:#e2efe6;color:#2f6b4c}
+.vs-tag.lose{background:#f7e4df;color:#9c4534}
+.score-card{margin-top:22px;padding:24px 28px 22px;max-width:820px}
+.score-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.score-head h4{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:.05em}
+.score-head span{font-size:13.5px;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:122px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:6px 0;font-size:14.5px;color:#414855}
+.bar-track{height:9px;border-radius:99px;background:#efe6d5;overflow:hidden}
+.bar-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d5ad69,#a67630);transition:width 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.in .bar-fill{width:var(--w,100%)}
+.bar-row b{text-align:right;font-family:var(--geo);color:#7c571c;font-size:14px}
+
+/* ---------- 04 兵种 ---------- */
+.unit-demo{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:22px;align-items:start}
+.demo-card{padding:20px 20px 18px;position:sticky;top:78px}
+.demo-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:430px;margin:0 auto}
+.demo-grid .dc{aspect-ratio:1;border-radius:5px;background:#f0e9db;transition:background .28s,transform .28s,box-shadow .28s;position:relative}
+.demo-grid .dc.hl-atk{background:#e8a294;box-shadow:inset 0 0 0 1px rgba(176,77,59,.35)}
+.demo-grid .dc.hl-gun{background:#eed3a0;box-shadow:inset 0 0 0 1px rgba(166,118,48,.3)}
+.demo-grid .dc.hl-heal{background:#bcdcc8;box-shadow:inset 0 0 0 1px rgba(63,122,90,.3)}
+.demo-grid .dc.hl-blind{background:repeating-linear-gradient(135deg,#e4dccf 0 4px,#f2ede3 4px 8px)}
+.demo-grid .dc.token{background:var(--seal,#13263d);color:#fff7e8;display:grid;place-items:center;font-family:var(--kai);font-size:clamp(14px,2vw,20px);font-weight:700;transform:scale(1.1);z-index:2;box-shadow:0 0 0 3px rgba(255,251,240,.95),0 10px 18px -8px rgba(30,20,5,.6)}
+.demo-grid .dc.token::after{content:"";position:absolute;inset:-7px;border-radius:9px;border:1px solid rgba(199,154,82,.75);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.16);opacity:0}100%{opacity:0}}
+.demo-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:16px;font-size:12.5px;color:#66604f}
+.demo-legend .lg{display:none;align-items:center;gap:6px}
+.demo-legend .lg.on{display:inline-flex}
+.demo-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.lg-atk i{background:#e8a294}.lg-gun i{background:#eed3a0}.lg-heal i{background:#bcdcc8}.lg-blind i{background:repeating-linear-gradient(135deg,#d9cfbd 0 3px,#f2ede3 3px 6px)}
+.demo-cap{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;line-height:1.7}
+.demo-info{margin-top:16px;border-top:1px dashed var(--line-2);padding-top:14px}
+.demo-info h4{font-size:16.5px;color:var(--navy);font-weight:800;margin-bottom:6px;letter-spacing:.04em}
+.demo-info p{font-size:14px;line-height:1.8;color:#575d68}
+.unit-list{display:flex;flex-direction:column;gap:12px}
+.ucard{display:block;width:100%;text-align:left;padding:18px 20px 17px;border-radius:14px;background:var(--paper-2);border:1px solid var(--line);box-shadow:0 12px 26px -24px rgba(48,35,12,.45);transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.ucard:hover{border-color:#d9bd90;transform:translateX(3px)}
+.ucard.active{border-color:#c79a52;background:#fffbf2;box-shadow:0 0 0 1px rgba(199,154,82,.45),0 18px 30px -24px rgba(48,35,12,.55)}
+.ucard-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:8px}
+.ucard-top h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.05em}
+.ucard-role{font-size:12px;letter-spacing:.08em;color:#8a6a34;background:#f6ecd8;border:1px solid #ecdcbc;border-radius:99px;padding:2px 10px}
+.ucard-chips{margin-left:auto;display:flex;gap:6px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:#f3ede1;color:#5b5344;border:1px solid #e7dcc8;white-space:nowrap}
+.chip b{color:var(--navy);font-weight:700;font-family:var(--geo);margin-left:3px}
+.ucard p{font-size:14.3px;line-height:1.82;color:#4c5361}
+.ucard-note{display:block;margin-top:7px;font-size:12.8px;color:#8a7a5e}
+.build-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.build{padding:22px 24px}
+.build-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.build-top h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.06em}
+.hp-tag{font-size:12px;letter-spacing:.06em;color:#7c571c;background:#f8ecd2;border:1px solid #ecd8ae;border-radius:99px;padding:3px 11px;white-space:nowrap}
+.hp-tag b{font-family:var(--geo);font-size:14px}
+.build p{font-size:14.5px;line-height:1.85;color:#4c5361}
+.special-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.special{padding:24px 26px;background:linear-gradient(135deg,#fffdf8,#fbf5e9)}
+.special h3{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:.06em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.special .tag{font-size:12px;font-weight:500;letter-spacing:.08em;color:#8a4a2a;background:#f7e6dc;border-radius:99px;padding:2px 10px;border:1px solid #eed3c4}
+.special p{font-size:14.8px;line-height:1.88;color:#4c5361}
+
+/* ---------- 05 技能牌 ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{position:relative;display:flex;gap:15px;padding:22px 22px 21px;overflow:hidden}
+.skill::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#d3a65d,#b07f35);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.skill:hover::before{transform:scaleX(1)}
+.skill h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.06em;margin-bottom:6px}
+.skill p{font-size:14.3px;line-height:1.82;color:#4c5361}
+
+/* ---------- 06 地形 ---------- */
+.terrain-wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:start}
+.t-list{display:flex;flex-direction:column;gap:9px}
+.t-item{display:grid;grid-template-columns:46px 62px minmax(0,1fr);gap:10px 12px;align-items:center;text-align:left;padding:11px 14px 11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);transition:border-color .22s,background .22s,box-shadow .22s;width:100%}
+.t-item:hover,.t-item.active{border-color:#c79a52;background:#fffbf2;box-shadow:0 0 0 1px rgba(199,154,82,.35)}
+.t-item .tile{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:17px}
+.t-item h3{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:.06em}
+.t-item p{font-size:13.2px;line-height:1.68;color:#5a606c;grid-column:2 / -1}
+.tile.grass{background:#f3eee2;color:#a49a88;box-shadow:inset 0 0 0 1px #e7dcc8}
+.tile.river{background:#dceaf5;color:#2e628f;box-shadow:inset 0 0 0 1px #c5d9ea}
+.tile.mount{background:#e4e0d8;color:#5f584f;box-shadow:inset 0 0 0 1px #d5d0c5}
+.tile.lava{background:#f9dfd0;color:#b14926;box-shadow:inset 0 0 0 1px #f0c7b1}
+.tile.chest{background:#f6e7bb;color:#8f6a14;box-shadow:inset 0 0 0 1px #e9d391}
+.map-card{padding:20px 22px 18px}
+.map-wrap{max-width:470px;margin:0 auto}
+.map-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;max-width:470px;margin-left:auto;margin-right:auto}
+.map-title h4{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.05em}
+.map-title span{font-size:12.5px;color:var(--muted)}
+.map-row{display:grid;grid-template-columns:18px repeat(10,minmax(0,1fr));gap:3px;margin-bottom:3px}
+.map-head span{font-family:var(--geo);font-size:11.5px;color:#9a8f7b;text-align:center;line-height:1.4}
+.map-r{font-family:var(--geo);font-size:11.5px;color:#9a8f7b;display:grid;place-items:center}
+.cell{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:clamp(10px,1.2vw,13px);line-height:1;position:relative;transition:transform .2s,opacity .25s,box-shadow .2s,background .2s;user-select:none}
+.cell.t-grass{background:#f3eee2;color:#b3a795}
+.cell.t-river{background:#dceaf5;color:#2e628f}
+.cell.t-mount{background:#e4e0d8;color:#5f584f}
+.cell.t-lava{background:#f9dfd0;color:#b14926}
+.cell.t-chest{background:#f6e7bb;color:#8f6a14}
+.cell.m-castle-r{background:#f5ddd7;color:#a8493a;box-shadow:inset 0 0 0 2px rgba(176,77,59,.55)}
+.cell.m-castle-b{background:#dce8f2;color:#2e628f;box-shadow:inset 0 0 0 2px rgba(46,98,143,.55)}
+.cell.m-tent-r{background:#f7e2da;color:#a8493a;font-family:var(--font);font-size:clamp(9px,1.1vw,12px);box-shadow:inset 0 0 0 1.5px rgba(176,77,59,.45);border-radius:9px}
+.cell.m-tent-b{background:#dfe9f2;color:#2e628f;font-family:var(--font);font-size:clamp(9px,1.1vw,12px);box-shadow:inset 0 0 0 1.5px rgba(46,98,143,.45);border-radius:9px}
+.cell.m-gate{background:#f6ddd4;color:#8f2f23;font-family:var(--font);font-size:clamp(10px,1.2vw,13px);box-shadow:inset 0 0 0 1.5px rgba(143,47,35,.55)}
+.cell.m-ram{background:#e2e9f0;color:#1f4667;font-family:var(--font);font-size:clamp(10px,1.2vw,13px);box-shadow:inset 0 0 0 1.5px rgba(31,70,103,.5);border-radius:9px}
+.cell.m-goal{background:#f8e5ad;color:#8a5f0a;font-size:clamp(11px,1.4vw,15px);box-shadow:inset 0 0 0 2px rgba(166,118,48,.65)}
+.cell.dim{opacity:.22}
+.cell.hit{outline:2px solid #b9873d;outline-offset:1px;transform:scale(1.07);z-index:2;box-shadow:0 6px 12px -6px rgba(90,60,15,.5)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:13px;font-size:12px;color:#6d6658}
+.map-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.map-legend i{width:14px;height:14px;border-radius:4px;display:inline-grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:700}
+.legend-sep{width:100%;height:0}
+.map-zones{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;max-width:470px;margin:14px auto 0;font-size:12.8px;color:#615a4c}
+.map-zones span{display:flex;align-items:center;gap:7px}
+.map-zones i{flex:none;width:14px;height:14px;border-radius:4px;display:inline-grid;place-items:center;font-size:9px;font-style:normal;font-family:var(--mono);font-weight:700}
+
+/* ---------- 07 七关 ---------- */
+.level-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.lv-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,253,249,.7);font-size:14px;color:#4a4f5b;letter-spacing:.04em;transition:.25s}
+.lv-tab em{font-style:normal;font-family:var(--geo);font-size:12px;color:#a98a57;font-weight:700}
+.lv-tab:hover{border-color:#c79a52;color:var(--navy)}
+.lv-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#f6e7cb;box-shadow:0 12px 24px -14px rgba(19,38,61,.65)}
+.lv-tab[aria-selected="true"] em{color:#e7c384}
+.level-panel{padding:30px 32px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:30px;align-items:center;border-radius:20px}
+.lv-left{animation:fadeUp .45s ease both}
+.map-pane{animation:fadeUp .45s .06s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lv-chapter{font-size:12.5px;letter-spacing:.24em;color:#a98a57;margin-bottom:6px}
+.lv-left h3{font-size:clamp(23px,2.6vw,29px);font-weight:800;color:var(--navy);letter-spacing:.04em;line-height:1.35;margin-bottom:12px}
+.lv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lv-chips span{font-size:12.5px;padding:3px 11px;border-radius:99px;background:#f5ecda;border:1px solid #ead9b9;color:#775626;letter-spacing:.05em}
+.lv-quote{font-family:var(--kai);font-size:clamp(19px,2.1vw,23px);line-height:1.75;color:#5a4320;border-left:3px solid var(--gold-2);padding:2px 0 2px 16px;margin-bottom:20px}
+.lv-rows{display:flex;flex-direction:column}
+.lv-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line-2);font-size:14.6px;line-height:1.82;color:#454c59}
+.lv-row:last-child{border-bottom:1px dashed var(--line-2)}
+.lv-row dt{color:#8a6a34;font-weight:800;letter-spacing:.1em;font-size:13.5px;padding-top:2px}
+.lv-row dd{margin:0}
+.lv-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.lv-btn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;letter-spacing:.06em;color:var(--navy);padding:8px 15px;border-radius:99px;border:1px solid var(--line-2);background:#fffdf8;transition:.22s}
+.lv-btn:hover{border-color:#c79a52;background:#fff8ea}
+.lv-btn[disabled]{opacity:.35;pointer-events:none}
+.lv-count{font-size:12.5px;color:var(--muted);font-family:var(--geo);letter-spacing:.08em}
+.map-pane .map-wrap{max-width:460px}
+.lv-dir{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---------- 08 幕后（深色） ---------- */
+.chapter.dark{background:
+    radial-gradient(900px 480px at 86% 4%, rgba(51,100,146,.42) 0%, rgba(51,100,146,0) 62%),
+    radial-gradient(700px 420px at 8% 96%, rgba(166,118,48,.22) 0%, rgba(166,118,48,0) 65%),
+    linear-gradient(170deg,#16304c 0%,#102540 50%,#0c1c30 100%);
+  color:#e9e1d0;border-top:0}
+.chapter.dark + .chapter{border-top:0}
+.chapter.dark .ch-num{color:rgba(231,195,132,.42)}
+.chapter.dark .ch-title{color:#fbf2df}
+.chapter.dark .lede{color:#cdc6b7}
+.chapter.dark .sub{color:#fbf2df}
+.chapter.dark .sub small{color:#b3ab9a}
+.tech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tech{padding:26px 26px 24px;background:rgba(255,255,255,.045);border:1px solid rgba(231,195,132,.2);border-radius:18px;backdrop-filter:blur(4px)}
+.tech .t-no{font-family:var(--geo);font-size:13px;letter-spacing:.24em;color:#d8ae6b;margin-bottom:12px}
+.tech h3{font-size:19px;font-weight:800;color:#fbf1dc;letter-spacing:.05em;margin-bottom:10px}
+.tech p{font-size:14.4px;line-height:1.92;color:#cfc8b9}
+.tech-diagram{margin-top:26px;display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.tech-diagram .td-box{flex:1;min-width:190px;padding:16px 18px;border:1px solid rgba(231,195,132,.24);border-radius:14px;background:rgba(8,18,32,.35)}
+.tech-diagram .td-box em{display:block;font-style:normal;font-size:11.5px;letter-spacing:.2em;color:#d8ae6b;margin-bottom:4px}
+.tech-diagram .td-box b{font-size:15px;color:#f3ead8;font-weight:700;letter-spacing:.03em}
+.tech-diagram .td-box span{display:block;font-size:12.5px;color:#aeb2b4;margin-top:3px;line-height:1.6}
+.tech-diagram .td-arrow{flex:none;width:44px;display:grid;place-items:center;color:#d8ae6b;font-size:18px}
+.tech-note{margin-top:18px;font-size:13px;color:#a9a392;letter-spacing:.04em}
+
+/* ---------- 09 视听 ---------- */
+.av-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.av{padding:24px 24px 22px}
+.av h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.av h3 i{width:7px;height:7px;border-radius:50%;background:var(--gold-2);display:inline-block}
+.av p{font-size:14.3px;line-height:1.86;color:#4c5361}
+.sfx-cloud{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.sfx-cloud span{font-size:12.5px;padding:4px 11px;border-radius:99px;background:#f5ecdb;border:1px solid #ead9ba;color:#6c5530}
+.themes{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.theme{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:#fffaf0}
+.theme .dots3{display:flex;gap:4px;flex:none}
+.theme .dots3 i{width:15px;height:15px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.theme b{font-size:13.5px;color:var(--navy);font-weight:700;letter-spacing:.04em;display:block}
+.theme span{font-size:12px;color:var(--muted);display:block;line-height:1.5}
+.credits{margin-top:22px;padding:8px 26px 12px}
+.credits .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:14px 2px;border-bottom:1px dashed var(--line-2);align-items:baseline}
+.credits .row:last-child{border-bottom:0}
+.credits dt{font-weight:800;color:var(--navy);font-size:14.5px;letter-spacing:.08em}
+.credits dd{margin:0;font-size:14.5px;line-height:1.8;color:#4c5361}
+.credits dd small{display:inline-block;margin-left:6px;font-size:12px;color:#8a7a5e;letter-spacing:.04em}
+
+/* ---------- 10 问答 ---------- */
+.qa-list{max-width:900px}
+.qa{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.qa.open{border-color:#d5b47d;box-shadow:0 18px 34px -28px rgba(48,35,12,.5)}
+.qa-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:17px 22px;font-size:16px;font-weight:700;color:var(--navy);letter-spacing:.02em;line-height:1.6}
+.qa-q:hover{color:#8a5f1c}
+.qa-ico{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:.3s;background:#fffaf0}
+.qa-ico::before,.qa-ico::after{content:"";position:absolute;left:50%;top:50%;background:#a67630;border-radius:2px;transform:translate(-50%,-50%);transition:.3s}
+.qa-ico::before{width:10px;height:1.6px}
+.qa-ico::after{width:1.6px;height:10px}
+.qa.open .qa-ico{background:var(--navy);border-color:var(--navy);transform:rotate(180deg)}
+.qa.open .qa-ico::before,.qa.open .qa-ico::after{background:#f3d9a9}
+.qa.open .qa-ico::after{opacity:0}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.qa.open .qa-a{grid-template-rows:1fr}
+.qa-a-inner{overflow:hidden}
+.qa-a p{padding:0 22px 18px;font-size:14.8px;line-height:1.9;color:#4b5260;max-width:820px}
+
+/* ---------- 页脚 ---------- */
+.footer{background:#0e2137;color:#cfc6b4;padding:46px 0 40px;text-align:center}
+.footer .fcrown{width:34px;height:26px;margin:0 auto 14px;color:#c79a52}
+.footer h3{font-size:19px;letter-spacing:.2em;color:#f3e9d5;font-weight:700;margin-bottom:6px}
+.footer .fen{font-family:var(--geo);font-size:11.5px;letter-spacing:.42em;color:#9b8d73;margin-bottom:16px;padding-left:.42em}
+.footer p{font-size:12.8px;color:#9d9788;letter-spacing:.08em;line-height:1.9}
+.totop{position:fixed;right:24px;bottom:24px;z-index:75;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#f3d9a9;display:grid;place-items:center;box-shadow:0 14px 28px -12px rgba(15,25,40,.65);opacity:0;visibility:hidden;transform:translateY(8px);transition:.3s;border:1px solid rgba(231,195,132,.35)}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:#1d3d61}
+.totop svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.noscript{padding:20px;text-align:center;background:#fff3d6;color:#6b4d16}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .dots{display:none}
+}
+@media (max-width:1000px){
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:not(:last-child)::after{display:none}
+  .step:last-child{grid-column:span 2}
+  .turn-card,.turn-card.wide{grid-column:span 3}
+  .unit-demo{grid-template-columns:minmax(0,1fr)}
+  .demo-card{position:relative;top:0}
+  .terrain-wrap{grid-template-columns:minmax(0,1fr)}
+  .tech-grid{grid-template-columns:minmax(0,1fr)}
+  .av-grid{grid-template-columns:minmax(0,1fr)}
+  .build-grid{grid-template-columns:minmax(0,1fr)}
+  .level-panel{grid-template-columns:minmax(0,1fr);padding:26px 24px 24px}
+  .map-pane .map-wrap{max-width:430px}
+}
+@media (max-width:820px){
+  .tb-mid{display:none}
+  .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .special-grid{grid-template-columns:minmax(0,1fr)}
+  .versus{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .chapter{padding:72px 0 62px}
+  .ch-head{gap:12px;margin-bottom:32px}
+  .ch-num{font-size:36px;min-width:44px}
+  .ch-title{font-size:26px}
+  .lede{font-size:16.5px;line-height:1.85}
+  .sub{font-size:19px;margin-top:44px}
+  .modes{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .step:last-child{grid-column:auto}
+  .turn-card,.turn-card.wide{grid-column:span 6}
+  .skill-grid{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:96px minmax(0,1fr) 32px;font-size:13.5px}
+  .deflist .row{grid-template-columns:74px minmax(0,1fr);gap:12px}
+  .t-item{grid-template-columns:42px minmax(0,1fr);gap:6px 12px}
+  .t-item .tile{width:38px;height:38px}
+  .t-item h3{align-self:center}
+  .t-item p{grid-column:1 / -1}
+  .lv-row{grid-template-columns:48px minmax(0,1fr)}
+  .level-panel{padding:22px 18px 20px;gap:22px}
+  .qa-q{padding:15px 16px;font-size:15px}
+  .qa-a p{padding:0 16px 16px}
+  .credits{padding:4px 18px 8px}
+  .credits .row{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  .hero-meta{font-size:11.5px;padding:0 18px}
+  .hero-meta .hide-sm{display:none}
+  .ovl-grid{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ovl-grid a span{font-size:17px}
+  .tech-diagram{flex-direction:column}
+  .tech-diagram .td-arrow{width:100%;height:30px;transform:rotate(90deg)}
+  .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- 顶栏 -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="回到封面">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M15 68 L10 28 L38 46 L60 16 L82 46 L110 28 L105 68 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="10" cy="26" r="4.5" fill="currentColor"/><circle cx="60" cy="14" r="4.5" fill="currentColor"/><circle cx="110" cy="26" r="4.5" fill="currentColor"/><path d="M20 78 H100" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>锈铁王冠 · 游戏大全</span>
+    </a>
+    <div class="tb-mid" id="tbMid" aria-hidden="true"></div>
+    <button class="menu-btn" id="menuOpen" type="button" aria-haspopup="dialog" aria-controls="ovl"><i aria-hidden="true"></i>目录</button>
+  </div>
+</header>
+
+<!-- 右侧章节点 -->
+<nav class="dots" id="dots" aria-label="章节快速跳转"></nav>
+
+<!-- 目录遮罩 -->
+<div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-label="文档目录">
+  <div class="ovl-inner">
+    <div class="ovl-head">
+      <div>
+        <p>CONTENTS</p>
+        <h2>目录</h2>
+      </div>
+      <button class="ovl-close" id="menuClose" type="button" aria-label="关闭目录">✕</button>
+    </div>
+    <div class="ovl-grid" id="ovlGrid"></div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ============ 封面 ============ -->
+<section class="hero" id="hero">
+  <svg class="hero-crown" viewBox="0 0 240 180" aria-hidden="true">
+    <path d="M30 136 L20 56 L76 92 L120 32 L164 92 L220 56 L210 136 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="20" cy="52" r="9" fill="currentColor"/><circle cx="120" cy="28" r="10" fill="currentColor"/><circle cx="220" cy="52" r="9" fill="currentColor"/>
+    <path d="M40 156 H200" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="M60 136 V156 M90 136 V156 M120 136 V156 M150 136 V156 M180 136 V156" stroke="currentColor" stroke-width="3" opacity=".6"/>
+  </svg>
+  <div class="embers" id="embers" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">CS101A · 第八组 · 项目文档</p>
+    <h1 class="hero-title">锈铁王冠</h1>
+    <p class="hero-sub">游戏大全<span class="pill">动态演示版</span></p>
+    <p class="hero-en">THE RUSTED CROWN</p>
+    <p class="hero-tag">从边境哨站到锈铁王座：七章战役、五种兵、九张技能牌，一次看明白。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#ch1">开始阅读</a>
+      <a class="btn ghost" href="#ch7">直看七关地图</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#ch1" aria-label="向下滚动"><i></i></a>
+  <div class="hero-meta">
+    <span><b>制作团队</b>　CS101A 第八组 · 赵嘉萱、许子宸</span>
+    <span class="hide-sm">2026 年 12 月　·　内容依据《锈铁王冠》C++ 平衡版整理</span>
+  </div>
+</section>
+
+<!-- ============ 01 游戏一览 ============ -->
+<section class="chapter" id="ch1" aria-labelledby="t1">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">01</div>
+      <div>
+        <h2 class="ch-title" id="t1">游戏一览</h2>
+        <p class="lede">《锈铁王冠》是一款回合制战棋游戏。反抗军高举蓝旗，从边境哨站一路打进王都，要在限定回合内攻破敌方大本营。棋盘不大，每一步却都要盘算：往哪走、打谁、把谁推进岩浆，又该在什么时候打开那只技能盒。</p>
+      </div>
+    </div>
+
+    <div class="modes">
+      <article class="card hoverable mode reveal" style="--d:.02s">
+        <div class="mode-ico"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h9l-2 3 2 3H6"/></svg></div>
+        <h3>单人战役</h3>
+        <p>七章故事，从边境哨站打到王座。每关的敌人、增援和地形都不一样；第一关还带着新兵引导，一步步教你走位、攻击和开技能盒。新档案按通关进度逐关解锁。</p>
+      </article>
+      <article class="card hoverable mode reveal" style="--d:.08s">
+        <div class="mode-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>同屏对战</h3>
+        <p>两个人共用一台设备，各自组队布阵，轮流行动，可选前五关的地图。每回合结束时，屏幕会提醒把设备交给对方。</p>
+      </article>
+      <article class="card hoverable mode reveal" style="--d:.14s">
+        <div class="mode-ico"><svg viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7.2 13a7.5 7.5 0 0 1 9.6 0M10.2 16.3a3.3 3.3 0 0 1 3.6 0"/><circle cx="12" cy="19.2" r="1"/></svg></div>
+        <h3>联机对战</h3>
+        <p>同一局域网里的两台设备可以开房间对战，输入四位房间码即可加入。规则和单机没有区别，掉线后两分钟内还能自动连回来。</p>
+      </article>
+      <article class="card hoverable mode reveal" style="--d:.2s">
+        <div class="mode-ico"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg></div>
+        <h3>排行榜</h3>
+        <p>分为总分榜和单关榜：总分是七个关卡最佳成绩之和，单关榜能看到每一关的得分明细。可以建多个玩家档案，进度各自独立；「本机账号」全关开放，但不参与排名。</p>
+      </article>
+    </div>
+
+    <h3 class="sub reveal">一局怎么打</h3>
+    <div class="flow">
+      <div class="step reveal" style="--d:.02s"><em>1</em><h4>组队</h4><p>从五种兵里挑最多四名，摆在自家大本营附近。</p></div>
+      <div class="step reveal" style="--d:.08s"><em>2</em><h4>行动</h4><p>用全队共享的移动力走位；每名士兵还能攻击一次、推挤一次。</p></div>
+      <div class="step reveal" style="--d:.14s"><em>3</em><h4>开盒</h4><p>踩到技能盒随机得一张技能牌，也可能是陷阱；牌不花移动力，随取随用。</p></div>
+      <div class="step reveal" style="--d:.2s"><em>4</em><h4>对抗</h4><p>攻破敌方大本营，或把对方士兵清光；敌方增援会随回合不断赶来。</p></div>
+      <div class="step reveal" style="--d:.26s"><em>5</em><h4>结算</h4><p>按通关、速度、营地与存活兵力打分，评出 S 到 C 的等级。</p></div>
+    </div>
+
+    <p class="callout reveal"><b>先看再走</b>　第一次点目标格只是预览，路线、伤害和消耗都会先显示出来；再点一次才真的行动。不确定时按右键取消。</p>
+  </div>
+</section>
+
+<!-- ============ 02 故事 ============ -->
+<section class="chapter tint" id="ch2" aria-labelledby="t2">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">02</div>
+      <div>
+        <h2 class="ch-title" id="t2">故事与七章战役</h2>
+        <p class="lede">锈铁王国夺走了村民的粮食，又强征矿工去服苦役。反抗军从边境的一座哨站起步，一路打进王都。七章各有一段开场故事和一段胜利之后，连起来正好是一趟从边境到王座的路。</p>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第一章　<em>轻装哨兵</em></p>
+          <h3>边境哨站</h3>
+          <p class="story">王国夺走了村里最后一袋谷物。趁哨兵换岗，反抗军在边境升起了第一面蓝旗。</p>
+          <p class="after">粮车驶过哨站。被截下的税单上，盖着关税总督的印章。</p>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第二章　<em>王国正规军</em></p>
+          <h3>锈铁关税卡</h3>
+          <p class="story">村民被锁在关税卡外。红旗在河谷两岸展开，王国的弓手已经搭好了箭。</p>
+          <p class="after">关卡的铁链落进水里。逃出的矿工带来了灰烬矿镇的名单。</p>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第三章　<em>重甲部队</em></p>
+          <h3>灰烬矿镇</h3>
+          <p class="story">强征矿役的名册还在熔炉旁。重甲部队带着火炮驶入矿镇，想把证据烧成灰。</p>
+          <p class="after">矿工们重新敲响了铁砧。名单最后一个名字，是王都禁卫统领。</p>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第四章　<em>精锐禁卫</em></p>
+          <h3>王都外城</h3>
+          <p class="story">外城的吊桥缓缓降下。禁卫占据了街巷，只有突破河岸防线，城里的人才能撤离。</p>
+          <p class="after">最后一座城门敞开。王冠的主人正在风雪中召集亲卫。</p>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第五章　<em>国王亲卫军</em></p>
+          <h3>锈铁王座</h3>
+          <p class="story">风雪掠过沉默的王城。失去民心的国王仍坐在铁座上，命亲卫发动最后的进攻。</p>
+          <p class="after">王冠坠下，在石阶上裂为两半。人们推开城门，把第一面蓝旗收进了议事厅。</p>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第六章　<em>王城守军</em></p>
+          <h3>双层城门</h3>
+          <p class="story">王城最后的粮仓藏在双重门后。守军在门内架起火炮，城门前排满了盾墙与长弓。</p>
+          <p class="after">双重城门依次倒下，粮仓大门向所有人敞开。</p>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-card card">
+          <p class="tl-kicker">第七章　<em>王城工程队</em></p>
+          <h3>破城锤护送</h3>
+          <p class="story">反抗军推出沉重的破城锤。穿过岩浆与河流之间的通道，把锤头送到城墙脚下，就能让最后的高墙失去意义。</p>
+          <p class="after">破城锤撞开最后一线防御，蓝旗在城门上方升起。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 玩法规则 ============ -->
+<section class="chapter" id="ch3" aria-labelledby="t3">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">03</div>
+      <div>
+        <h2 class="ch-title" id="t3">玩法规则</h2>
+        <p class="lede">规则不复杂，记住几件事就能下棋：每回合有时间限制，全队共用一个移动力池，每名士兵各有一次移动、攻击和推挤的机会。</p>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">一回合能做什么</h3>
+    <div class="turn-grid">
+      <article class="card hoverable turn-card reveal" style="--d:.02s">
+        <div class="turn-top"><span class="seal" style="--seal:#3f6d8e">移</span><h3>移动</h3></div>
+        <p>全队每回合共享 6 点移动力。走一格草地或岩浆花 1 点，过河花 2 点，山壁走不了；没用完不会留到下一回合。</p>
+      </article>
+      <article class="card hoverable turn-card reveal" style="--d:.07s">
+        <div class="turn-top"><span class="seal" style="--seal:#b04d3b">攻</span><h3>攻击</h3></div>
+        <p>不花移动力，但每名有普通攻击的士兵每回合只能打一次。</p>
+      </article>
+      <article class="card hoverable turn-card reveal" style="--d:.12s">
+        <div class="turn-top"><span class="seal" style="--seal:#96701c">推</span><h3>推挤</h3></div>
+        <p>把相邻的敌人往同一方向推一格：你站到它原来的位置，它退到后面一格，两边都受伤。身后是边界、山壁或被占的格子就推不动。每名士兵每回合一次，也要按对方脚下的地形扣移动力。如果对方原来站在岩浆里，撞人的一方会多掉血；如果把它推进了岩浆，被推的一方会多掉血。</p>
+      </article>
+      <article class="card hoverable turn-card wide reveal" style="--d:.17s">
+        <div class="turn-top"><span class="seal" style="--seal:#a63c2a">牌</span><h3>用技能牌</h3></div>
+        <p>技能牌随时可用，不占移动力，用完即弃，手牌没有上限。点手牌再点目标即可；需要选落点的牌（如「支援」「烈焰轰击」）会先让你选位置。</p>
+      </article>
+      <article class="card hoverable turn-card wide reveal" style="--d:.22s">
+        <div class="turn-top"><span class="seal" style="--seal:#2f628f">转</span><h3>过回合</h3></div>
+        <p>每方回合 30 秒，时间到自动交给对方；双方各行动一次算一轮。弹窗、阅读引导或联机掉线等待时，计时暂停；想提前交棒，点「提前结束本回合」。</p>
+      </article>
+    </div>
+
+    <h3 class="sub reveal">编队与布阵</h3>
+    <div class="prose reveal">
+      <p>除教学关外，每方开战前有 100 金预算，从五种可上阵的兵里最多挑四名。价钱各不相同：<span class="hl">剑士最便宜</span>，弓箭手与治疗师居中，攻城炮和骑兵最贵。</p>
+      <p>布阵要摆在自家大本营附近：普通兵可以放在四格以内，<span class="hl">攻城炮只能放在两格以内</span>。岩浆、山壁、技能盒和被占的格子不能放，攻城炮还不能放进河里。第一关是教学关，剑士、弓箭手、攻城炮、骑兵免费上阵。</p>
+    </div>
+
+    <h3 class="sub reveal">屏幕上的操作</h3>
+    <dl class="deflist reveal">
+      <div class="row"><dt>选中</dt><dd>点自己的士兵，或点左侧的兵种卡片。棋盘会亮起来：青色能走，红色能打，黄色能撞，绿色是技能目标；治疗师没有红色格。</dd></div>
+      <div class="row"><dt>预览</dt><dd>点一下亮起的格子只是预览：画出路线、攻击线或击退方向，右侧显示预计伤害和移动力变化。</dd></div>
+      <div class="row"><dt>确认</dt><dd>再点一次同一格（或按 Enter、点「确认」）才真正执行。同一格既能走又能撞时，用「⇄ 改为…」切换。</dd></div>
+      <div class="row"><dt>取消</dt><dd>右键或 Esc 取消预览或取消选中；什么都没选时按 Esc 打开暂停菜单。</dd></div>
+      <div class="row"><dt>用牌</dt><dd>点手牌，再点目标；「支援」先选兵种，再点己方半场的草地空格。</dd></div>
+      <div class="row"><dt>看格子</dt><dd>鼠标停在格子上，底部会显示坐标、地形、占用单位、生命、护盾与移动力消耗。</dd></div>
+    </dl>
+
+    <h3 class="sub reveal">胜负怎么算</h3>
+    <div class="versus">
+      <div class="card vs-card reveal">
+        <h3><i></i>单人战役</h3>
+        <div class="vs-row"><span class="vs-tag win">获胜</span><span>在限定回合内把敌方大本营打到没有耐久。</span></div>
+        <div class="vs-row"><span class="vs-tag lose">失败</span><span>自家大本营被毁；我方士兵全部阵亡（破城锤除外）；或回合用完。</span></div>
+      </div>
+      <div class="card vs-card reveal" style="--d:.07s">
+        <h3><i></i>同屏 / 联机对战</h3>
+        <div class="vs-row"><span class="vs-tag win">获胜</span><span>先毁掉对方大本营，或把对方士兵全部消灭。</span></div>
+        <div class="vs-row"><span class="vs-tag lose">平局</span><span>双方同时失守或回合用尽时，比较双方状态：大本营、小营地与剩余兵力，谁更好谁赢；完全一样算平局。</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">评分与排行</h3>
+    <div class="card score-card reveal">
+      <div class="score-head"><h4>每关五项，每项 20 分</h4><span>合计 100 分 · 折算为 S / A / B / C</span></div>
+      <div class="bar-row"><span>是否通关</span><div class="bar-track"><i class="bar-fill" style="--w:100%;--d:.05s"></i></div><b>20</b></div>
+      <div class="bar-row"><span>通关速度</span><div class="bar-track"><i class="bar-fill" style="--w:100%;--d:.15s"></i></div><b>20</b></div>
+      <div class="bar-row"><span>大本营耐久</span><div class="bar-track"><i class="bar-fill" style="--w:100%;--d:.25s"></i></div><b>20</b></div>
+      <div class="bar-row"><span>小营地耐久</span><div class="bar-track"><i class="bar-fill" style="--w:100%;--d:.35s"></i></div><b>20</b></div>
+      <div class="bar-row"><span>兵力存活</span><div class="bar-track"><i class="bar-fill" style="--w:100%;--d:.45s"></i></div><b>20</b></div>
+    </div>
+    <div class="prose reveal" style="margin-top:18px">
+      <p>结算页会逐项告诉你每一项拿了多少分、离满分还差多少。每个玩家档案只记自己的最佳成绩：分数更高才会刷新，但只要通关，就会记下这一关已通过并解锁下一关。排行榜把七关最佳成绩相加排总分，也能只看某一关；「本机账号」全关开放，但不会上榜。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 兵种与建筑 ============ -->
+<section class="chapter tint" id="ch4" aria-labelledby="t4">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">04</div>
+      <div>
+        <h2 class="ch-title" id="t4">兵种与建筑</h2>
+        <p class="lede">能上阵的兵有五种，各有各的脾气；不能移动的建筑有三种；另外还有两位只在大关卡露面的特殊角色——首领和破城锤。点一点兵种卡片，上面的演示棋盘会画出它能打到哪里。</p>
+      </div>
+    </div>
+
+    <div class="unit-demo">
+      <div class="card demo-card reveal">
+        <div class="map-title" style="margin-bottom:10px"><h4>射程演示</h4><span id="demoWho">剑士 · 近战</span></div>
+        <div class="demo-grid" id="demoGrid" aria-hidden="true"></div>
+        <div class="demo-legend" id="demoLegend">
+          <span class="lg lg-atk"><i></i>可攻击</span>
+          <span class="lg lg-gun"><i></i>炮击范围</span>
+          <span class="lg lg-heal"><i></i>可治疗</span>
+          <span class="lg lg-blind"><i></i>炮击盲区</span>
+        </div>
+        <p class="demo-cap" id="demoCap"></p>
+        <div class="demo-info">
+          <h4 id="demoName"></h4>
+          <p id="demoNote"></p>
+        </div>
+      </div>
+      <div class="unit-list" id="unitList"></div>
+    </div>
+
+    <p class="callout reveal"><b>战役里的敌人更脆</b>　单人战役中，敌方士兵的生命比正常少两点（最少也剩两点），但攻击力不打折。对战模式没有这项削弱。</p>
+
+    <h3 class="sub reveal">三种建筑</h3>
+    <div class="build-grid">
+      <article class="card hoverable build reveal">
+        <div class="build-top"><h3>大本营</h3><span class="hp-tag">耐久 <b>8</b></span></div>
+        <p>每方一座，占四个格子，被毁就输。双层城门关里，两道城门没破之前，它不会受到任何伤害。</p>
+      </article>
+      <article class="card hoverable build reveal" style="--d:.07s">
+        <div class="build-top"><h3>小营地</h3><span class="hp-tag">耐久 <b>5</b></span></div>
+        <p>敌方增援从这里出现。打掉敌方小营地后，敌方增援只能改从大本营旁边出来，我方还会立刻得到一张「烈焰轰击」。自家小营地被毁时会有提示。</p>
+      </article>
+      <article class="card hoverable build reveal" style="--d:.14s">
+        <div class="build-top"><h3>城门</h3><span class="hp-tag">耐久 <b>5</b></span></div>
+        <p>只在双层城门关出现，敌方有两座。只要还有一座没破，敌方大本营就受保护；两座都打掉，才能直取大本营。营地和城门都不受风暴伤害。</p>
+      </article>
+    </div>
+
+    <h3 class="sub reveal">两位特殊角色</h3>
+    <div class="special-grid">
+      <article class="card special reveal">
+        <h3>铁冠统帅 <span class="tag">首领 · 仅第五章</span></h3>
+        <p>平时近战攻击；生命掉到一半就会狂暴——立刻获得护盾，震伤周围一圈的我方士兵，之后的攻击也更重。它不吃「弃暗投明」。</p>
+      </article>
+      <article class="card special reveal" style="--d:.07s">
+        <h3>破城锤 <span class="tag">护送 · 仅第七章</span></h3>
+        <p>我方单位，不会攻击也不会撞人，每回合最多往前挪一格。送到发光的破门点后，立刻重创敌方大本营，此后每个我方回合开始还会继续轰击。半路被毁也不影响正常攻城，而且它不算在「全军覆没」的判定里。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 技能牌 ============ -->
+<section class="chapter" id="ch5" aria-labelledby="t5">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">05</div>
+      <div>
+        <h2 class="ch-title" id="t5">技能牌</h2>
+        <p class="lede">技能牌都来自技能盒——地图上标成 C 的格子。踩上去时，大多数情况会随机抽到一张牌；运气不好会踩中陷阱，直接掉两点生命。手牌没有上限，出牌不花移动力，打完就消失。</p>
+      </div>
+    </div>
+
+    <p class="callout reveal" style="margin-top:0;margin-bottom:22px"><b>两只小便宜</b>　第一关的第一个技能盒一定是「支援」；打掉敌方小营地，也会白送一张「烈焰轰击」。</p>
+
+    <div class="skill-grid">
+      <article class="card hoverable skill reveal" style="--d:.02s"><span class="seal" style="--seal:#b4502f">火</span><div><h3>火攻</h3><p>对一名敌方士兵造成两点伤害。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.06s"><span class="seal" style="--seal:#3f7a5a">愈</span><div><h3>治疗</h3><p>让一名友军回复三点生命，不超过生命上限。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.1s"><span class="seal" style="--seal:#96701c">强</span><div><h3>强化</h3><p>让一名有普通攻击的友军下一次攻击多造成两点伤害，攻击后效果消失。治疗师和破城锤用不上。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.14s"><span class="seal" style="--seal:#2f6386">援</span><div><h3>支援</h3><p>任选一种兵，直接放到己方半场的草地空格上，不用花金币。这是补充兵力的主要方式。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.18s"><span class="seal" style="--seal:#6a4f86">明</span><div><h3>弃暗投明</h3><p>把一名敌方士兵争取过来，它还剩多少生命就保留多少，冻结也会立刻解除。首领、破城锤与建筑免疫。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.22s"><span class="seal" style="--seal:#4a6d78">盾</span><div><h3>护盾</h3><p>给一名友军加两点护盾，之后的伤害先扣护盾。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.26s"><span class="seal" style="--seal:#8a623d">修</span><div><h3>战地维修</h3><p>给我方大本营或小营地回复三点耐久。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.3s"><span class="seal" style="--seal:#3c789c">冰</span><div><h3>冰冻</h3><p>冻住一名敌方士兵，让它接下来的一个回合不能移动、攻击和碰撞。破城锤与建筑免疫。</p></div></article>
+      <article class="card hoverable skill reveal" style="--d:.34s"><span class="seal" style="--seal:#a63c2a">轰</span><div><h3>烈焰轰击</h3><p>任选一个落点，对周围九格内的敌方士兵和建筑各造成两点伤害。受城门保护的大本营炸不到。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 地形 ============ -->
+<section class="chapter tint" id="ch6" aria-labelledby="t6">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">06</div>
+      <div>
+        <h2 class="ch-title" id="t6">地形与战场</h2>
+        <p class="lede">棋盘上只有五种地形。它们决定了你能怎么走、能打到哪里，也决定了一步走错要付多少代价。点一点任意一种地形，示例地图会把它亮出来。</p>
+      </div>
+    </div>
+
+    <div class="terrain-wrap">
+      <div class="t-list reveal" id="tList">
+        <button class="t-item" type="button" data-t="grass">
+          <span class="tile grass">·</span><h3>草地</h3>
+          <p>最普通的地面，走一格花一点移动力。支援空降和新的技能盒只出现在草地上，布阵时也数它最常用。</p>
+        </button>
+        <button class="t-item" type="button" data-t="river">
+          <span class="tile river">~</span><h3>河流</h3>
+          <p>要多花一点移动力（共两点）才能过。攻城炮开不进去，但箭和炮弹可以越过河面。</p>
+        </button>
+        <button class="t-item" type="button" data-t="mount">
+          <span class="tile mount">^</span><h3>山壁</h3>
+          <p>走不过去，也挡住直线射击；攻城炮的抛射可以越过它。</p>
+        </button>
+        <button class="t-item" type="button" data-t="lava">
+          <span class="tile lava">L</span><h3>岩浆</h3>
+          <p>踩进去立刻掉两点生命（有护盾先扣护盾）。骑兵可以借它触发冲锋，但不能在岩浆上布阵。</p>
+        </button>
+        <button class="t-item" type="button" data-t="chest">
+          <span class="tile chest">C</span><h3>技能盒</h3>
+          <p>踩上去开出技能牌或陷阱，开完恢复原来的地形。它只会在空着的草地上刷新；被敌人踩到只会清掉，不会送牌。</p>
+        </button>
+      </div>
+      <div class="card map-card reveal" style="--d:.08s">
+        <div class="map-title"><h4>示例地图 · 第三章 灰烬矿镇</h4><span>点地图格子也能查看地形</span></div>
+        <div class="map-wrap" id="terrainMap"></div>
+        <div class="map-legend">
+          <span><i class="tile grass" style="width:14px;height:14px;font-size:9px">·</i>草地</span>
+          <span><i class="tile river" style="width:14px;height:14px;font-size:9px">~</i>河流</span>
+          <span><i class="tile mount" style="width:14px;height:14px;font-size:9px">^</i>山壁</span>
+          <span><i class="tile lava" style="width:14px;height:14px;font-size:9px">L</i>岩浆</span>
+          <span><i class="tile chest" style="width:14px;height:14px;font-size:9px">C</i>技能盒</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="callout reveal"><b>碰撞与地形</b>　把敌人推进岩浆，或者站在岩浆里把敌人推走，双方都要额外掉血——熔沟既是捷径，也是陷阱。</p>
+
+    <h3 class="sub reveal">对称的战场</h3>
+    <div class="prose reveal">
+      <p>七张地图都是中心对称的：只设计上半张，旋转一百八十度就是下半张，红蓝双方看到的地形完全一样。技能盒还会不定时在空着的草地上冒出来，所以每一局的走法都不会完全相同。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 七关详解 ============ -->
+<section class="chapter" id="ch7" aria-labelledby="t7">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">07</div>
+      <div>
+        <h2 class="ch-title" id="t7">七关详解</h2>
+        <p class="lede">七章就是七张战场。每关都有回合上限、固定守军、按回合赶来的增援和各自的脾气。点上面的关卡标签逐关看：先读战前的那句话与关卡要点，再对着地图找位置。</p>
+      </div>
+    </div>
+
+    <div class="level-tabs reveal" id="levelTabs" role="tablist" aria-label="选择关卡"></div>
+    <div class="card level-panel reveal" id="levelPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ============ 08 幕后 ============ -->
+<section class="chapter dark" id="ch8" aria-labelledby="t8">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">08</div>
+      <div>
+        <h2 class="ch-title" id="t8">幕后的实现</h2>
+        <p class="lede">这一章用大白话说说游戏背后的三件事：规则、电脑对手和联机。它们都在保证同一件事——公平、稳定，不靠运气作弊。</p>
+      </div>
+    </div>
+
+    <div class="tech-grid">
+      <article class="tech reveal">
+        <p class="t-no">其 一</p>
+        <h3>一套规则，处处相同</h3>
+        <p>所有“这一步能不能走、能打谁、打多少血”的判断，都由同一份用 C++ 写成的规则引擎负责。它被编译成 WebAssembly，既能嵌在网页里离线运行，也能被联机服务器直接加载。单机、同屏、联机算的都是同一套规则，不会出现“客户端说能赢、服务器说不行”。</p>
+      </article>
+      <article class="tech reveal" style="--d:.08s">
+        <p class="t-no">其 二</p>
+        <h3>电脑对手怎么想</h3>
+        <p>轮到电脑时，它会每隔一小会儿“想一步”：把所有单位的合法走法、攻击、推挤和技能牌都列出来，逐项打分，留下最好的二十几种，再带一点随机地挑一个执行。所以同一个局面它未必走同一步，但关卡越靠后，越倾向选高分的那几手。同一个单位一回合最多行动两次，避免一个兵无限连动。它的目标也会变：有城门时先拆门，否则直奔大本营；最后一关则“输不起”——不碰你的营地，专门追杀你的士兵，压低你的结算分数。</p>
+      </article>
+      <article class="tech reveal" style="--d:.16s">
+        <p class="t-no">其 三</p>
+        <h3>两个人怎么联机</h3>
+        <p>房主先开好服务器并选地图，朋友用房间码进来；双方各自组队、布阵，都准备好后由服务器抛硬币决定谁先手。对局中，客人只上报“我想做这个动作”，房主用同一套规则重新验算合法才执行，并每隔半秒把完整局面同步过去，所以两边看到的棋盘始终一致，也没法靠改数据作弊。掉线或刷新后，两分钟内可以自动连回来，等待时回合计时暂停；超时未归则判对手获胜。</p>
+      </article>
+    </div>
+
+    <div class="tech-diagram reveal" aria-label="联机同步流程示意">
+      <div class="td-box"><em>STEP 01</em><b>客人上报动作</b><span>只说“我想走到哪、打谁、用哪张牌”。</span></div>
+      <div class="td-arrow" aria-hidden="true">→</div>
+      <div class="td-box"><em>STEP 02</em><b>规则引擎重新验算</b><span>房主用同一套规则确认这个动作合法。</span></div>
+      <div class="td-arrow" aria-hidden="true">→</div>
+      <div class="td-box"><em>STEP 03</em><b>广播完整局面</b><span>每隔半秒同步一次，两边看到的棋盘始终一致。</span></div>
+    </div>
+    <p class="tech-note reveal">掉线等待时，回合计时暂停；两分钟内可以自动连回原局。</p>
+  </div>
+</section>
+
+<!-- ============ 09 视听与素材 ============ -->
+<section class="chapter" id="ch9" aria-labelledby="t9">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">09</div>
+      <div>
+        <h2 class="ch-title" id="t9">画面、声音与素材</h2>
+        <p class="lede">除了棋盘上的算计，游戏也想让人愿意多待一会儿：有配乐、有音效、有会呼吸的画面，也有随处可见的授权说明。</p>
+      </div>
+    </div>
+
+    <div class="av-grid">
+      <article class="card hoverable av reveal">
+        <h3><i></i>配乐</h3>
+        <p>两首背景音乐循环播放：主菜单与弹窗用一首舒缓的，战斗时换成进行曲；打开弹窗时音乐会自动压低，不抢戏。音乐与音效各有音量滑条，受浏览器限制，第一次点击页面之后才会出声。</p>
+      </article>
+      <article class="card hoverable av reveal" style="--d:.07s">
+        <h3><i></i>音效</h3>
+        <p>每一步操作都有回应：</p>
+        <div class="sfx-cloud">
+          <span>点选</span><span>确认</span><span>脚步</span><span>剑击</span><span>弓弦</span><span>炮响</span><span>重击</span><span>受伤</span><span>开盒</span><span>警报</span><span>胜负</span>
+        </div>
+      </article>
+      <article class="card hoverable av reveal" style="--d:.14s">
+        <h3><i></i>画面与色调</h3>
+        <p>像素手绘风的棋盘，草叶、水波与岩浆火花逐格绘制；三套色调随章节轮换。</p>
+        <div class="themes">
+          <div class="theme"><span class="dots3"><i style="background:#5f8f63"></i><i style="background:#2f5d46"></i><i style="background:#d9c9a3"></i></span><div><b>绿野 valley</b><span>第一、二章</span></div></div>
+          <div class="theme"><span class="dots3"><i style="background:#d98e4a"></i><i style="background:#8a4b3a"></i><i style="background:#f0d7a8"></i></span><div><b>暖色 dawn</b><span>第三、四、六章</span></div></div>
+          <div class="theme"><span class="dots3"><i style="background:#9fb8cc"></i><i style="background:#3e5a73"></i><i style="background:#eef3f7"></i></span><div><b>雪景 winter</b><span>第五章、第七章</span></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="prose reveal" style="margin-top:18px">
+      <p>移动有路径动画，攻击与碰撞会震屏，伤害与治疗会飘字；主页有火星与飞鸟，风暴与暴雪各有粒子。系统开启“减少动态效果”时，动画会自动收敛；按 Enter 可以确认，按 Esc 可以取消。</p>
+    </div>
+
+    <h3 class="sub reveal">素材来源与授权</h3>
+    <dl class="card credits reveal">
+      <div class="row"><dt>场景与角色</dt><dd>CraftPix.net《Nature Landscape Pixel Background》《Snowy Summits》<small>已调色与裁剪 · OGA-BY 3.0</small></dd></div>
+      <div class="row"><dt>图标</dt><dd>Ravenmore Fantasy Icon Pack<small>CC BY 3.0</small></dd></div>
+      <div class="row"><dt>配乐</dt><dd>Random Mind《The Bard's Tale》、Eldritch Grim《Epic March Loop》<small>CC0</small></dd></div>
+      <div class="row"><dt>音效</dt><dd>Subspace Audio《512 Sound Effects》<small>CC0 · 已转码</small></dd></div>
+      <div class="row"><dt>字体</dt><dd>Ma Shan Zheng（中文子集）、Cinzel（英文）<small>SIL OFL 1.1</small></dd></div>
+    </dl>
+    <p class="note reveal" style="margin-top:12px">所有素材都内嵌在单个网页文件里，断网也能完整运行。完整授权文本可以在游戏主菜单的「制作与素材」页查看。</p>
+  </div>
+</section>
+
+<!-- ============ 10 问答 ============ -->
+<section class="chapter tint" id="ch10" aria-labelledby="t10">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">10</div>
+      <div>
+        <h2 class="ch-title" id="t10">新手问答</h2>
+        <p class="lede">第一次上战场，最容易卡住的几个地方。点开问题就能看到答案。</p>
+      </div>
+    </div>
+
+    <div class="qa-list" id="qaList">
+      <div class="qa open">
+        <button class="qa-q" type="button" aria-expanded="true">为什么我的兵明明在敌人旁边，却打不到？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>剑士和骑兵只能打上下左右紧挨着的一格，斜对面打不到。弓箭手能沿横线或竖线打四格以内，但中间不能隔着山壁、士兵或建筑。攻城炮最特别：紧挨着的一圈是盲区，两到五格内才行，还能斜着越过障碍。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">攻城炮为什么老打不到跟前的敌人？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>它离得太近反而没法开火——紧挨着的一圈是盲区。让它和敌人保持距离，或者把它放在能远远轰到城墙的位置。另外它每回合只能挪一格，也过不了河，开战前摆在哪很关键。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">骑兵的“冲锋”怎么触发？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>这一回合先走至少两格，再攻击一名敌方士兵，就能多打两点伤害。原地不动或者只挪一格就只是普通攻击；打建筑也不会触发。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">治疗师怎么加血？为什么有时候没反应？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>治疗师自己不攻击。每回合第一次普通移动结束后，会自动给自己和上下左右相邻的友军各回两点生命；原地不动，或者只是撞人，都不会触发。所以它最好跟着队伍一起走。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">「强化」能加给治疗师或破城锤吗？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>不能。只有本身有普通攻击的士兵才能被强化，让它下一次攻击多两点伤害，打完这次攻击加成就消失。治疗师没有普攻，破城锤不攻击，都用不上。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">推挤是怎么判定的？为什么有时候推不动？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>要把相邻的敌人往一个方向推，它得能往后退一格：那一格不能出界、不能被占，也不能是山壁。推人的一方站到对方原来的位置，被推的退到后一格，两边都要吃伤害；如果原来那格或落点是岩浆，还会更疼。每名士兵每回合只能撞一次；破城锤不能撞，攻城炮只要这一回合走过路也不能撞。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">这个兵刚才打过了，为什么不能再打一次？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>每名士兵每回合的“移动、攻击、碰撞”各只有一次机会，三者互不占用。所以一个兵攻击过就不能再攻击，但仍然可以移动或去撞人。攻击不花移动力，撞人要按对方脚下的地形扣移动力。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">踩技能盒一定是好事吗？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>大多数时候是——会随机抽到一张技能牌；但运气不好会踩中陷阱，直接掉两点生命。技能牌不占手牌上限、不花移动力，拿到就能用。第一关的第一个盒子一定是「支援」，可以放心踩。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">双层城门那关，为什么打不动敌方大本营？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>只要还有一座城门站着，敌方大本营就处于保护状态，任何攻击（包括「烈焰轰击」）都伤不到它。先把两座城门都打掉，保护才会解除。城门本身有 5 点耐久，营地和城门也不受风暴伤害。</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" type="button" aria-expanded="false">我通关了，为什么排行榜上没有我？<span class="qa-ico" aria-hidden="true"></span></button>
+        <div class="qa-a"><div class="qa-a-inner"><p>先看看左上角当前的档案是不是「本机账号」——这个档案全关开放，但成绩不计入排行。换成一个自己的玩家档案，从第一关正常打起，成绩就会出现在排行榜上。另外，只有刷新自己的最佳成绩才会改写排名记录。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <svg class="fcrown" viewBox="0 0 120 90" aria-hidden="true"><path d="M15 68 L10 28 L38 46 L60 16 L82 46 L110 28 L105 68 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="10" cy="26" r="4.5" fill="currentColor"/><circle cx="60" cy="14" r="4.5" fill="currentColor"/><circle cx="110" cy="26" r="4.5" fill="currentColor"/><path d="M20 78 H100" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+    <h3>锈铁王冠</h3>
+    <p class="fen">THE RUSTED CROWN</p>
+    <p>CS101A 第八组 · 赵嘉萱、许子宸</p>
+    <p>游戏大全 · 动态演示版 · 2026 年 12 月</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<noscript><p class="noscript">本页是动态演示版，需要开启 JavaScript 才能切换关卡与查看地图。</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= 基础数据 ================= */
+  var CHAPTERS = [
+    {id:'ch1', num:'01', name:'游戏一览'},
+    {id:'ch2', num:'02', name:'故事与七章战役'},
+    {id:'ch3', num:'03', name:'玩法规则'},
+    {id:'ch4', num:'04', name:'兵种与建筑'},
+    {id:'ch5', num:'05', name:'技能牌'},
+    {id:'ch6', num:'06', name:'地形与战场'},
+    {id:'ch7', num:'07', name:'七关详解'},
+    {id:'ch8', num:'08', name:'幕后的实现'},
+    {id:'ch9', num:'09', name:'画面、声音与素材'},
+    {id:'ch10', num:'10', name:'新手问答'}
+  ];
+
+  /* 地图数据：前四行为设计稿，后四行为旋转一百八十度的镜像 */
+  var MAPS = [
+    ["...^..L...",".....~....","..~..C..^.","...~~.....",".....~~...",".^..C..~..","....~.....","...L..^..."],
+    ["....~.....","...^..L...","..~..CL...",".....~..^.",".^..~.....","...LC..~..","...L..^...",".....~...."],
+    ["....L..^..","....~~....",".....C.L..","..^.~~....","....~~.^..","..L.C.....","....~~....","..^..L...."],
+    ["....~.^...","....LL....",".....C..^.",  "...~~...L.",".L...~~...",".^..C.....","....LL....","...^.~...."],
+    [".....~....","....^..~..","....LC..L.","..L.~..^..","..^..~.L..",".L..CL....","..~..^....","....~....."],
+    [".......L..","...^...^..","..~....~..","....~.....",".....~....","..~....~..","..^...^...","..L......."],
+    ["..^.......","......~^..","..~....~..","....L.....",".....L....","..~....~..","..^~......",".......^.."]
+  ];
+
+  var LEVELS = [
+    {ch:'第一章', name:'边境哨站 · 新手局', short:'边境哨站', chip:'限 8 回合 · 轻装哨兵',
+     quote:'熟悉移动与攻击，在 8 个回合内攻破哨站。',
+     enemy:'剑士、弓箭手',
+     waves:'第 4 回合：剑士',
+     weather:'无风暴',
+     tip:'开场有十步新兵引导，跟着金色光圈学会移动、攻击与开技能盒。剑士、弓箭手、攻城炮、骑兵免费上阵，第一个技能盒必出「支援」。'},
+    {ch:'第二章', name:'锈铁关税卡', short:'锈铁关税卡', chip:'限 10 回合 · 王国正规军',
+     quote:'只要河对岸的钟敲响，就开闸放人。',
+     enemy:'剑士、弓箭手、剑士',
+     waves:'第 3 回合：剑士；第 6 回合：弓箭手',
+     weather:'最后 2 回合起风暴',
+     tip:'第一场河流教学。过河要多花移动力，攻城炮又过不了河，开战前就得替它选好能架炮的一岸。'},
+    {ch:'第三章', name:'灰烬矿镇', short:'灰烬矿镇', chip:'限 12 回合 · 重甲部队',
+     quote:'把他们引到熔沟旁，放低盾牌！',
+     enemy:'剑士、弓箭手、攻城炮',
+     waves:'第 3 回合：剑士、弓箭手；第 7 回合：骑兵、治疗师',
+     weather:'最后 2 回合起风暴',
+     tip:'满场岩浆，加上敌方的攻城炮。攻城炮拆建筑很快，但近处有盲区、每回合只挪一格；骑兵先跑两格再攻击，伤害更高。可以试着把敌人引到熔沟边——他们同样怕岩浆。'},
+    {ch:'第四章', name:'王都外城', short:'王都外城', chip:'限 12 回合 · 精锐禁卫',
+     quote:'蓝旗还在，城门就不会关。',
+     enemy:'剑士、弓箭手、攻城炮、剑士',
+     waves:'第 3 回合：剑士、弓箭手；第 6 回合：骑兵、治疗师；第 9 回合：弓箭手',
+     weather:'最后 2 回合起风暴',
+     tip:'风暴一来，双方所有士兵每半分钟掉一点生命，营地和城门不受影响。最后两回合别拖，残血兵要提前撤下来或治好。'},
+    {ch:'第五章', name:'锈铁王座', short:'锈铁王座', chip:'限 14 回合 · 国王亲卫军',
+     quote:'在第 14 回合结束前，让王冠落下。',
+     enemy:'铁冠统帅、弓箭手、治疗师、剑士',
+     waves:'第 3 回合：骑兵、弓箭手；第 6 回合：攻城炮；第 9 回合：剑士、骑兵；第 12 回合：治疗师、剑士',
+     weather:'最后 4 回合起暴雪',
+     tip:'首领铁冠统帅生命过半会狂暴：获得护盾、震伤周围一圈，攻击也更重。先清小兵还是先集火首领，得想清楚；最后四回合的暴雪也比别的关卡更长。'},
+    {ch:'第六章', name:'双层城门', short:'双层城门', chip:'限 14 回合 · 王城守军',
+     quote:'先破两道城门，再直取大本营；小营地不是必须目标。',
+     enemy:'弓箭手、剑士、攻城炮、治疗师',
+     waves:'第 3 回合：弓箭手；第 6 回合：骑兵、弓箭手；第 9 回合：剑士、攻城炮',
+     weather:'最后 2 回合起风暴',
+     tip:'敌方有两座各 5 点耐久的城门；两座都倒下之前，大本营不会受伤，连「烈焰轰击」也炸不到它。小营地不是必须目标，但打掉仍会送一张「烈焰轰击」。这一关开局没有固定技能盒，会在空草地上随机出现两个。'},
+    {ch:'第七章', name:'破城锤护送', short:'破城锤护送', chip:'限 14 回合 · 王城工程队',
+     quote:'保护破城锤抵达发光破门点，也别放弃普通进攻。',
+     enemy:'剑士、弓箭手、攻城炮、骑兵',
+     waves:'第 3 回合：骑兵、剑士；第 6 回合：弓箭手、攻城炮；第 9 回合：骑兵、弓箭手；第 12 回合：治疗师、剑士',
+     weather:'最后 2 回合起风暴',
+     tip:'破城锤从地图中间偏下的 E6 出发，每回合最多挪一格；送到右上方发光的破门点 ▼，立刻重创敌方大本营，之后每个我方回合开始还会继续轰击。它不会还手，得有人护着走；但被打坏了也不要紧，照常攻城一样能赢。这一关的电脑对手格外凶——它不碰你的营地，专门追杀你的士兵。开局同样会随机出现两个技能盒。'}
+  ];
+
+  var TERRAIN_NAMES = {'grass':'草地','river':'河流','mount':'山壁','lava':'岩浆','chest':'技能盒'};
+  var TCLASS = {'.':'grass','~':'river','^':'mount','L':'lava','C':'chest'};
+
+  function baseMarkers(){
+    var m = {};
+    [8,9,18,19].forEach(function(p){ m[p] = {cls:'m-castle-r', title:'红方大本营'}; });
+    [60,61,70,71].forEach(function(p){ m[p] = {cls:'m-castle-b', title:'蓝方大本营'}; });
+    m[11] = {cls:'m-tent-r', text:'营', title:'红方小营地'};
+    m[68] = {cls:'m-tent-b', text:'营', title:'蓝方小营地'};
+    return m;
+  }
+  function markersFor(idx){
+    var m = baseMarkers();
+    if(idx === 5){
+      m[26] = {cls:'m-gate', text:'门', title:'城门'};
+      m[27] = {cls:'m-gate', text:'门', title:'城门'};
+    }
+    if(idx === 6){
+      m[54] = {cls:'m-ram', text:'锤', title:'破城锤起点'};
+      m[29] = {cls:'m-goal', text:'▼', title:'发光破门点'};
+    }
+    return m;
+  }
+
+  /* ================= 封面火星 ================= */
+  (function embers(){
+    var box = document.getElementById('embers');
+    if(!box || reduceMotion) return;
+    var n = 22;
+    for(var i=0;i<n;i++){
+      var s = document.createElement('span');
+      var size = 2 + Math.random()*5;
+      s.style.left = (Math.random()*100) + '%';
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDuration = (9 + Math.random()*10).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random()*16).toFixed(1) + 's';
+      s.style.setProperty('--dx', (Math.random()*160 - 80).toFixed(0) + 'px');
+      box.appendChild(s);
+    }
+  })();
+
+  /* ================= 目录、章节点 ================= */
+  var dots = document.getElementById('dots');
+  var ovlGrid = document.getElementById('ovlGrid');
+  CHAPTERS.forEach(function(c){
+    var a = document.createElement('a');
+    a.href = '#' + c.id;
+    a.dataset.target = c.id;
+    a.innerHTML = '<span>' + c.num + ' ' + c.name + '</span><i></i>';
+    dots.appendChild(a);
+    var l = document.createElement('a');
+    l.href = '#' + c.id;
+    l.innerHTML = '<em>' + c.num + '</em><span>' + c.name + '</span>';
+    ovlGrid.appendChild(l);
+  });
+
+  var ovl = document.getElementById('ovl');
+  var menuOpenBtn = document.getElementById('menuOpen');
+  var menuCloseBtn = document.getElementById('menuClose');
+  function openMenu(){
+    ovl.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    menuCloseBtn.focus();
+  }
+  function closeMenu(){
+    ovl.classList.remove('open');
+    document.body.style.overflow = '';
+    menuOpenBtn.focus();
+  }
+  menuOpenBtn.addEventListener('click', openMenu);
+  menuCloseBtn.addEventListener('click', closeMenu);
+  ovl.addEventListener('click', function(e){ if(e.target === ovl) closeMenu(); });
+  ovl.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ ovl.classList.remove('open'); document.body.style.overflow=''; }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && ovl.classList.contains('open')) closeMenu(); });
+
+  /* ================= 滚动：进度、顶栏、当前章节 ================= */
+  var topbar = document.getElementById('topbar');
+  var progress = document.getElementById('progress');
+  var tbMid = document.getElementById('tbMid');
+  var totop = document.getElementById('totop');
+  var dotLinks = Array.prototype.slice.call(dots.querySelectorAll('a'));
+  var currentChapter = '';
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progress.style.width = Math.min(100, Math.max(0, y / docH * 100)) + '%';
+    topbar.classList.toggle('solid', y > window.innerHeight * 0.72);
+    totop.classList.toggle('show', y > 760);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); }
+  }, {passive:true});
+  onScroll();
+  totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'}); });
+
+  function setActiveChapter(id, dark){
+    if(id === currentChapter) return;
+    currentChapter = id;
+    var c = CHAPTERS.filter(function(x){ return x.id === id; })[0];
+    if(c) tbMid.innerHTML = '<b>' + c.num + '</b>' + c.name;
+    dotLinks.forEach(function(a){ a.classList.toggle('on', a.dataset.target === id); });
+    document.body.classList.toggle('dark-on', !!dark);
+  }
+  if('IntersectionObserver' in window){
+    var chapObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          setActiveChapter(en.target.id, en.target.classList.contains('dark'));
+        }
+      });
+    }, {rootMargin:'-42% 0px -52% 0px', threshold:0});
+    CHAPTERS.forEach(function(c){ var el = document.getElementById(c.id); if(el) chapObs.observe(el); });
+  }
+
+  /* ================= 进场动效 ================= */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window && !reduceMotion){
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    revealEls.forEach(function(el){ revObs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ================= 地图渲染 ================= */
+  function renderMap(target, rows, opts){
+    opts = opts || {};
+    var markers = opts.markers || {};
+    target.innerHTML = '';
+    var head = document.createElement('div');
+    head.className = 'map-row map-head';
+    var hh = '<span class="map-corner"></span>';
+    'ABCDEFGHIJ'.split('').forEach(function(ch){ hh += '<span>' + ch + '</span>'; });
+    head.innerHTML = hh;
+    target.appendChild(head);
+    rows.forEach(function(row, y){
+      var r = document.createElement('div');
+      r.className = 'map-row';
+      var rl = document.createElement('span');
+      rl.className = 'map-r';
+      rl.textContent = y + 1;
+      r.appendChild(rl);
+      row.split('').forEach(function(ch, x){
+        var p = y * 10 + x;
+        var mk = markers[p];
+        var t = TCLASS[ch] || 'grass';
+        var c = document.createElement('div');
+        c.className = 'cell t-' + t;
+        c.dataset.t = t;
+        c.dataset.p = p;
+        c.textContent = (ch === '.') ? '·' : ch;
+        if(mk){
+          c.classList.add(mk.cls);
+          if(mk.text !== undefined) c.textContent = mk.text;
+          if(mk.title) c.title = mk.title;
+        }
+        if(opts.stagger && !reduceMotion){
+          c.style.animation = 'cellIn .34s both';
+          c.style.animationDelay = Math.min(400, (y * 10 + x) * 6) + 'ms';
+        }
+        r.appendChild(c);
+      });
+      target.appendChild(r);
+    });
+  }
+  /* 追加一个全局关键帧（用 JS 注入，保持样式表整洁） */
+  var st = document.createElement('style');
+  st.textContent = '@keyframes cellIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}';
+  document.head.appendChild(st);
+
+  /* ================= 04 兵种与射程演示 ================= */
+  var UNITS = [
+    {key:'guard', seal:'剑', color:'#8c5a3c', name:'剑士', cost:20, hp:5, role:'近战 · 肉盾', kind:'melee',
+     desc:'最便宜的近战兵，正面打一下掉一点生命。皮实、便宜，适合堵路口、卡位置、替队友挡伤害。',
+     note:'只能打上下左右紧挨着的一格，斜对面打不到。',
+     cap:'亮色格 = 可攻击的位置（上下左右相邻一格）'},
+    {key:'archer', seal:'弓', color:'#3f7a5a', name:'弓箭手', cost:30, hp:4, role:'远程 · 输出', kind:'archer',
+     desc:'隔着几步远射。只能沿横线或竖线打，中间隔着山壁、士兵或建筑就射不到；越近越没劲，贴身时伤害比远处低。射建筑也不痛。',
+     note:'横竖直线四格以内；中间不能有山壁、单位或建筑遮挡。',
+     cap:'亮色格 = 可射击的位置；贴身时威力会降低'},
+    {key:'gun', seal:'炮', color:'#96701c', name:'攻城炮', cost:40, hp:3, role:'抛射 · 拆建筑', kind:'gun',
+     desc:'拆建筑的主力，也能斜着越过障碍轰人。离得太近（不到两格）反而打不到；每回合只能挪一格，过不了河，开战只能摆在大本营两格以内。这一回合移动过的话，就不能再撞人。',
+     note:'圆形射程两到五格，可越障、可斜射；紧挨着的一圈是盲区。',
+     cap:'金色格 = 可炮击的位置；斜纹格 = 紧挨着的盲区'},
+    {key:'rider', seal:'骑', color:'#a44a3a', name:'骑兵', cost:40, hp:6, role:'近战 · 冲锋', kind:'melee',
+     desc:'生命最厚的近战兵。这一回合先跑出两格再攻击敌方士兵，伤害会明显提高；打建筑则很一般。',
+     note:'近战一格；本回合先移动两格以上再攻击，伤害提高。',
+     cap:'亮色格 = 相邻可攻击位置；本回合先移动两格以上再打，伤害更高'},
+    {key:'medic', seal:'疗', color:'#2e6c8e', name:'治疗师', cost:30, hp:5, role:'治疗 · 续航', kind:'heal',
+     desc:'自己不攻击。每回合第一次普通移动之后，会给自己和上下左右相邻的友军各回两点生命。可以撞人，撞人不会占掉当回合的治疗机会；但不能被「强化」。',
+     note:'没有普攻；每回合第一次普通移动后，为自己与相邻友军回复两点生命。',
+     cap:'绿色格 = 可治疗的相邻友军位置（移动后自动触发）'}
+  ];
+
+  var demoGrid = document.getElementById('demoGrid');
+  var demoWho = document.getElementById('demoWho');
+  var demoCap = document.getElementById('demoCap');
+  var demoName = document.getElementById('demoName');
+  var demoNote = document.getElementById('demoNote');
+  var demoLegend = document.getElementById('demoLegend');
+  var unitList = document.getElementById('unitList');
+  var demoCells = [];
+  var DEMO_X = 4, DEMO_Y = 4;
+
+  (function buildDemo(){
+    for(var y=0;y<8;y++){
+      for(var x=0;x<10;x++){
+        var c = document.createElement('div');
+        c.className = 'dc';
+        demoGrid.appendChild(c);
+        demoCells.push({el:c, x:x, y:y});
+      }
+    }
+    UNITS.forEach(function(u){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ucard';
+      b.dataset.key = u.key;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML =
+        '<div class="ucard-top">' +
+          '<span class="seal" style="--seal:' + u.color + '">' + u.seal + '</span>' +
+          '<h3>' + u.name + '</h3>' +
+          '<span class="ucard-role">' + u.role + '</span>' +
+          '<span class="ucard-chips"><span class="chip">费用<b>' + u.cost + '</b></span><span class="chip">生命<b>' + u.hp + '</b></span></span>' +
+        '</div>' +
+        '<p>' + u.desc + '</p>' +
+        '<span class="ucard-note">' + u.note + '</span>';
+      b.addEventListener('click', function(){ selectUnit(u.key); });
+      unitList.appendChild(b);
+    });
+  })();
+
+  var currentUnit = null;
+  function selectUnit(key){
+    var u = UNITS.filter(function(x){ return x.key === key; })[0];
+    if(!u) return;
+    currentUnit = key;
+    demoGrid.style.setProperty('--seal', u.color);
+    demoCells.forEach(function(cell){
+      var c = cell.el;
+      c.className = 'dc';
+      c.textContent = '';
+      var dx = cell.x - DEMO_X, dy = cell.y - DEMO_Y;
+      var md = Math.abs(dx) + Math.abs(dy);
+      if(dx === 0 && dy === 0){
+        c.classList.add('token');
+        c.textContent = u.seal;
+        return;
+      }
+      if(u.kind === 'melee'){
+        if(md === 1) c.classList.add('hl-atk');
+      } else if(u.kind === 'archer'){
+        if(md >= 1 && md <= 4 && (dx === 0 || dy === 0)) c.classList.add('hl-atk');
+      } else if(u.kind === 'gun'){
+        var sq = dx*dx + dy*dy;
+        if(sq >= 4 && sq <= 25) c.classList.add('hl-gun');
+        else if(sq > 0 && sq < 4) c.classList.add('hl-blind');
+      } else if(u.kind === 'heal'){
+        if(md === 1) c.classList.add('hl-heal');
+      }
+    });
+    demoWho.textContent = u.name + ' · ' + u.role.split(' · ')[0];
+    demoCap.textContent = u.cap;
+    demoName.textContent = u.name + ' · ' + u.role;
+    demoNote.textContent = u.desc;
+    var show = u.kind === 'gun' ? ['gun','blind'] : (u.kind === 'heal' ? ['heal'] : ['atk']);
+    demoLegend.querySelectorAll('.lg').forEach(function(el){
+      var k = el.classList.contains('lg-atk') ? 'atk' : el.classList.contains('lg-gun') ? 'gun' : el.classList.contains('lg-heal') ? 'heal' : 'blind';
+      el.classList.toggle('on', show.indexOf(k) !== -1);
+    });
+    unitList.querySelectorAll('.ucard').forEach(function(b){
+      var on = b.dataset.key === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  selectUnit('guard');
+
+  /* ================= 06 地形高亮 ================= */
+  var terrainMap = document.getElementById('terrainMap');
+  var tItems = Array.prototype.slice.call(document.querySelectorAll('#tList .t-item'));
+  var pinnedT = null, hoverT = null;
+  renderMap(terrainMap, MAPS[2], {markers: baseMarkers()});
+  var tCells = Array.prototype.slice.call(terrainMap.querySelectorAll('.cell'));
+  function applyTerrain(t){
+    tCells.forEach(function(c){
+      var hit = c.dataset.t === t;
+      c.classList.toggle('hit', !!t && hit);
+      c.classList.toggle('dim', !!t && !hit);
+    });
+    tItems.forEach(function(b){ b.classList.toggle('active', b.dataset.t === t); });
+  }
+  function refreshTerrain(){ applyTerrain(hoverT || pinnedT); }
+  tItems.forEach(function(b){
+    var t = b.dataset.t;
+    b.addEventListener('mouseenter', function(){ hoverT = t; refreshTerrain(); });
+    b.addEventListener('mouseleave', function(){ hoverT = null; refreshTerrain(); });
+    b.addEventListener('focus', function(){ hoverT = t; refreshTerrain(); });
+    b.addEventListener('blur', function(){ hoverT = null; refreshTerrain(); });
+    b.addEventListener('click', function(){ pinnedT = (pinnedT === t) ? null : t; hoverT = null; refreshTerrain(); });
+  });
+  tCells.forEach(function(c){
+    c.addEventListener('mouseenter', function(){ hoverT = c.dataset.t; refreshTerrain(); });
+    c.addEventListener('mouseleave', function(){ hoverT = null; refreshTerrain(); });
+    c.addEventListener('click', function(){ pinnedT = c.dataset.t; refreshTerrain(); });
+  });
+
+  /* ================= 07 七关 ================= */
+  var levelTabs = document.getElementById('levelTabs');
+  var levelPanel = document.getElementById('levelPanel');
+  var curLevel = 0;
+  var ROMAN = ['I','II','III','IV','V','VI','VII'];
+
+  LEVELS.forEach(function(L, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lv-tab';
+    b.id = 'lvt-' + i;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'levelPanel');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.dataset.i = i;
+    b.innerHTML = '<em>' + ROMAN[i] + '</em>' + L.short;
+    b.addEventListener('click', function(){ renderLevel(i); });
+    levelTabs.appendChild(b);
+  });
+
+  function legendFor(idx){
+    var s = '';
+    s += '<span><i class="tile grass" style="width:14px;height:14px;font-size:9px">·</i>草地</span>';
+    s += '<span><i class="tile river" style="width:14px;height:14px;font-size:9px">~</i>河流</span>';
+    s += '<span><i class="tile mount" style="width:14px;height:14px;font-size:9px">^</i>山壁</span>';
+    s += '<span><i class="tile lava" style="width:14px;height:14px;font-size:9px">L</i>岩浆</span>';
+    s += '<span><i class="tile chest" style="width:14px;height:14px;font-size:9px">C</i>技能盒</span>';
+    return s;
+  }
+  function zonesFor(idx){
+    var z = '';
+    z += '<span><i class="m-castle-r" style="background:#f5ddd7;box-shadow:inset 0 0 0 2px rgba(176,77,59,.55)"></i>上方 / 红方阵地</span>';
+    z += '<span><i class="m-castle-b" style="background:#dce8f2;box-shadow:inset 0 0 0 2px rgba(46,98,143,.55)"></i>下方 / 我方阵地</span>';
+    if(idx === 5) z += '<span><i class="m-gate" style="background:#f6ddd4;color:#8f2f23">门</i>敌方城门（两座）</span>';
+    if(idx === 6) z += '<span><i class="m-ram" style="background:#e2e9f0;color:#1f4667">锤</i>破城锤起点</span><span><i class="m-goal" style="background:#f8e5ad;color:#8a5f0a">▼</i>发光破门点</span>';
+    return z;
+  }
+
+  function renderLevel(idx){
+    if(idx < 0 || idx >= LEVELS.length) return;
+    curLevel = idx;
+    var L = LEVELS[idx];
+    levelPanel.setAttribute('aria-labelledby', 'lvt-' + idx);
+    levelPanel.innerHTML =
+      '<div class="lv-left">' +
+        '<p class="lv-chapter">' + L.ch + ' · ' + ROMAN[idx] + '</p>' +
+        '<h3>' + L.name + '</h3>' +
+        '<div class="lv-chips"><span>' + L.chip.split(' · ')[0] + '</span><span>' + L.chip.split(' · ')[1] + '</span></div>' +
+        '<p class="lv-quote">「' + L.quote + '」</p>' +
+        '<dl class="lv-rows">' +
+          '<div class="lv-row"><dt>守军</dt><dd>' + L.enemy + '</dd></div>' +
+          '<div class="lv-row"><dt>增援</dt><dd>' + L.waves + '</dd></div>' +
+          '<div class="lv-row"><dt>天气</dt><dd>' + L.weather + '</dd></div>' +
+          '<div class="lv-row"><dt>要点</dt><dd>' + L.tip + '</dd></div>' +
+        '</dl>' +
+        '<div class="lv-nav">' +
+          '<button class="lv-btn" type="button" id="lvPrev"' + (idx === 0 ? ' disabled' : '') + '>← 上一关</button>' +
+          '<span class="lv-count">' + (idx + 1) + ' / ' + LEVELS.length + '</span>' +
+          '<button class="lv-btn" type="button" id="lvNext"' + (idx === LEVELS.length - 1 ? ' disabled' : '') + '>下一关 →</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="map-pane">' +
+        '<div class="map-wrap">' +
+          '<div class="map-title"><h4>' + L.name + '</h4><span>上方为敌方一侧</span></div>' +
+          '<div class="map" id="levelMap"></div>' +
+          '<div class="map-legend">' + legendFor(idx) + '</div>' +
+          '<div class="map-zones">' + zonesFor(idx) + '</div>' +
+        '</div>' +
+      '</div>';
+    renderMap(levelPanel.querySelector('#levelMap'), MAPS[idx], {markers: markersFor(idx), stagger:true});
+
+    levelPanel.querySelector('#lvPrev').addEventListener('click', function(){ if(curLevel > 0) renderLevel(curLevel - 1); });
+    levelPanel.querySelector('#lvNext').addEventListener('click', function(){ if(curLevel < LEVELS.length - 1) renderLevel(curLevel + 1); });
+    levelTabs.querySelectorAll('.lv-tab').forEach(function(b){
+      b.setAttribute('aria-selected', Number(b.dataset.i) === idx ? 'true' : 'false');
+    });
+  }
+  renderLevel(0);
+  levelTabs.addEventListener('keydown', function(e){
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var next = curLevel + (e.key === 'ArrowRight' ? 1 : -1);
+    if(next < 0 || next >= LEVELS.length) return;
+    e.preventDefault();
+    renderLevel(next);
+    var btn = levelTabs.querySelector('[data-i="' + next + '"]');
+    if(btn) btn.focus();
+  });
+
+  /* ================= 10 问答手风琴 ================= */
+  var qaList = document.getElementById('qaList');
+  qaList.querySelectorAll('.qa').forEach(function(item){
+    var btn = item.querySelector('.qa-q');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      qaList.querySelectorAll('.qa.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.qa-q').setAttribute('aria-expanded', 'false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
