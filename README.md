@@ -1,48 +1,60 @@
-# 锈铁王冠 · The Rusted Crown
+# 锈铁王冠
 
-CS101A(H) 2025 Fall final project by the eighth group (赵嘉萱、许子宸): a 10×8 turn-based strategy game with a seven-chapter campaign, local multiplayer, LAN matches, and a C++/WebAssembly balance engine.
+《锈铁王冠》是第八组的回合制策略游戏。游戏采用 **10×8 格棋盘**，包含七章单人战役、双人对战、局域网联机，以及独立的桌面浏览器版和手机版网页。
 
-## Play the game
+## 下载与游玩
 
-- **Browser, standalone:** open [`dist/锈铁王冠.html`](dist/锈铁王冠.html), or download the [browser ZIP](https://github.com/Xzc-en/rusted-crown/releases/download/v1.0.0/Rusted-Crown-v1.0.0.zip). This one-file edition embeds its assets.
-- **Browser, modular source:** run `node server.js` and open the local address it prints; the root `index.html` loads the separate CSS, JavaScript, and resource files.
-- **Mobile browser:** open [`game/锈铁王冠-手机版.html`](game/锈铁王冠-手机版.html) or download it from the [mobile release](https://github.com/Xzc-en/rusted-crown/releases/tag/mobile-v1.0.0); this is a self-contained mobile web page, not an APK or iOS app.
-- **Dynamic game demo:** [`dist/锈铁王冠_游戏大全_动态演示版.html`](dist/锈铁王冠_游戏大全_动态演示版.html).
-- **Desktop packages:** existing Windows, macOS, and Linux ZIPs are in [GitHub Releases](https://github.com/Xzc-en/rusted-crown/releases). Those packages are versioned separately; this source refresh does not rebuild the desktop ZIPs.
+- **桌面安装包：**前往 [GitHub Releases 发布页](https://github.com/Xzc-en/rusted-crown/releases)，下载对应 Windows、macOS 或 Linux 的桌面 ZIP。当前桌面版为 Latest。
+- **单文件桌面浏览器版：**下载[桌面浏览器 ZIP](https://github.com/Xzc-en/rusted-crown/releases/download/v1.0.0/Rusted-Crown-v1.0.0.zip)，解压后打开其中的 `Rusted-Crown.html`。也可以直接打开 [`dist/锈铁王冠.html`](dist/锈铁王冠.html)。此版本是可离线打开的网页游戏，不是原生桌面安装程序。
+- **手机版：**打开 [`game/锈铁王冠-手机版.html`](game/锈铁王冠-手机版.html)，或从[手机版发布页](https://github.com/Xzc-en/rusted-crown/releases/tag/mobile-v1.0.0)下载。它是适配手机浏览器的单文件网页，不是 Android APK 或 iOS 应用。
+- **模块化源码版：**在项目根目录运行 `node server.js`，然后用浏览器打开终端显示的本地地址。
+- **动态演示：**打开 [`dist/锈铁王冠_游戏大全_动态演示版.html`](dist/锈铁王冠_游戏大全_动态演示版.html)。
 
-The LAN server requires Node.js 18 or newer and has no third-party runtime dependencies. Start it with `node server.js`; use the computer’s LAN address on the other device. LAN play requires HTTP rather than opening the page via `file://`.
+### 局域网联机
 
-Run `npm run check` to check the server and JavaScript files.
+需要安装 **Node.js 18 或更高版本**。在项目根目录运行 `node server.js`，让另一台设备通过主机显示的局域网地址访问游戏。局域网联机需要通过 HTTP 访问；不能用 `file://` 方式连接。服务器不需要额外的运行时依赖。
 
-## Repository contents
+## 主要玩法规则
 
-| Path | Contents |
+1. **棋盘与回合：**战场为 10 列、8 行的方格地图。双方轮流行动，每回合有 30 秒行动时间；开场引导阅读期间会暂停倒计时。
+2. **移动与攻击：**选择己方单位后，按照界面提示选择可移动格、攻击目标或技能目标。单位属性、地形和射程会影响行动结果；行动结束后由对方继续。
+3. **兵种与编队：**主要兵种包括剑士、弓箭手、攻城炮、骑兵和治疗师。联机编队须选择 1–4 名单位，费用总计不超过 100 金：剑士 20 金、弓箭手 30 金、攻城炮 40 金、骑兵 40 金、治疗师 30 金。不同兵种在射程、伤害、攻城或支援能力上各有特点。
+4. **地形：**河流格移动需要 2 点移动力；进入岩浆格会受到额外伤害；悬崖会阻挡移动和直线射击。注意规划路线并利用地形。
+5. **胜负目标：**单人战役有七章，具体目标随关卡变化，需要攻击或防守指定目标；对战模式根据存活部队和据点评分。请以当前关卡的目标提示和结算结果为准。
+6. **技能与技能盒：**战场中的技能盒可提供战斗技能；技能效果包括攻击、治疗、增益、防护、修复、冻结等，使用前确认目标与效果。
+7. **联机规则：**联机房间会校验编队费用、单位数量和站位。房主选择关卡并开始对局，服务器转发动作并同步权威战局状态；掉线后可在规定时间内重连恢复。
+
+## 项目文件
+
+| 路径 | 内容 |
 |---|---|
-| `index.html` | Modular browser-game source entry. |
-| `css/style.css` | Game layout and styles. |
-| `js/00_pack.js` | Resource path map and embedded font-license text. |
-| `js/01_core.js` | WebAssembly engine payload and JavaScript binding. |
-| `js/02_ai.js` | AI decision and action ranking. |
-| `js/03_render.js` | Canvas board, sprites, and rendering. |
-| `js/04_ui.js` | Menus, controls, campaign flow, and UI. |
-| `assets/` | Extracted images, audio, fonts, and license texts. |
-| `game/` | Self-contained mobile edition. |
-| `dist/` | Standalone desktop-browser edition and dynamic demo. |
-| `core/`, `bridge/`, `CMakeLists.txt` | Native C++/WebAssembly core, bridge, build definitions, and tests. The native core is maintained separately from the engine payload embedded in the current standalone edition. |
-| `server.js`, `tools/` | LAN/static server and validation/build helpers. |
-| `docs/` | Gameplay, build notes, self-test records, source-code map, algorithm explainer, final presentation, and speech script. |
-| `poster/` | Printable A1 poster HTML and image. |
-| `ASSETS.md` | File-by-file asset inventory and source/license attributions. |
+| `index.html` | 模块化浏览器游戏入口。 |
+| `css/style.css` | 页面样式与布局。 |
+| `js/00_pack.js` | 游戏资源映射与字体许可文本。 |
+| `js/01_core.js` | 游戏规则引擎、WebAssembly 数据及 JavaScript 接口。 |
+| `js/02_ai.js` | 电脑对手的行动评分与选择。 |
+| `js/03_render.js` | 棋盘、角色和画面绘制。 |
+| `js/04_ui.js` | 菜单、操作输入、战役流程和界面事件。 |
+| `assets/` | 游戏图片、音频、字体和许可文件。 |
+| `game/` | 手机版单文件游戏。 |
+| `dist/` | 桌面浏览器单文件版与动态演示。 |
+| `core/`、`bridge/` | 独立维护的 C++/WebAssembly 核心、桥接代码和测试。该原生核心与浏览器单文件版内嵌的 WebAssembly 数据并非同一个可直接重建的版本。 |
+| `server.js`、`tools/` | 局域网/静态服务器和检查工具。 |
+| `docs/` | 玩法、架构、构建、自测记录、源码说明、算法讲解、汇报演示文稿和演讲稿。 |
+| `poster/` | A1 展示海报网页及图片。 |
+| `ASSETS.md` | 素材清单、来源及许可说明。 |
 
-## Final-project materials
+## 本地检查
 
-- Final presentation: [`docs/presentation/8-赵嘉萱-许子宸.pptx`](docs/presentation/8-赵嘉萱-许子宸.pptx)
-- Presentation speech: [`docs/presentation/锈铁王冠_期末汇报_演讲稿.docx`](docs/presentation/锈铁王冠_期末汇报_演讲稿.docx)
-- A1 poster: [`poster/A1_Poster.html`](poster/A1_Poster.html) and [`poster/锈铁王冠-第八组poster.jpg`](poster/锈铁王冠-第八组poster.jpg). Print at A1 size (594 × 841 mm), 100% scale, no margins, with background graphics enabled.
-- Algorithm explainer: [`docs/锈铁王冠_算法通俗详解.html`](docs/锈铁王冠_算法通俗详解.html).
-- Game self-test notes: [`docs/关卡自测记录.md`](docs/关卡自测记录.md).
+运行 `npm run check`，检查服务器与前端 JavaScript 文件的语法。
 
-## Asset credits
+## 汇报与展示材料
 
-Attributions and the complete list of bundled images, tracks, sound effects, fonts, and licenses are in [`ASSETS.md`](ASSETS.md) and the in-game “制作与素材” screen. Backgrounds are credited to CraftPix.net / OpenGameArt; the icon pack to Ravenmore; music to RandomMind and Eldritch Grim; sound effects to SubspaceAudio; fonts to the Ma Shan Zheng and Cinzel projects. License texts are retained alongside the font files.
+- 期末汇报：[演示文稿](docs/presentation/8-赵嘉萱-许子宸.pptx)和[演讲稿](docs/presentation/锈铁王冠_期末汇报_演讲稿.docx)
+- A1 海报：[`poster/A1_Poster.html`](poster/A1_Poster.html) 和 [`poster/锈铁王冠-第八组poster.jpg`](poster/锈铁王冠-第八组poster.jpg)。打印时选择 A1 纸张、100% 缩放、无边距，并启用背景图形。
+- 算法通俗讲解：[`docs/锈铁王冠_算法通俗详解.html`](docs/锈铁王冠_算法通俗详解.html)
+- 关卡自测记录：[`docs/关卡自测记录.md`](docs/关卡自测记录.md)
 
+## 素材来源与许可
+
+素材来源、授权和文件清单见 [`ASSETS.md`](ASSETS.md) 及游戏内“制作与素材”页面。随字体保留相应许可文件。请在转载或二次分发时遵循各素材原有许可。
