@@ -251,6 +251,15 @@ img {
   background: linear-gradient(180deg, #305279, #173050 70%);
   border-color: #c29e65;
 }
+.btn.danger {
+  background: linear-gradient(180deg, #8a3540, #5e2029 70%);
+  border-color: #e09a9a;
+  color: #ffe9e9;
+}
+.btn.danger:not(:disabled):hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
 .icon-btn {
   width: 48px;
   height: 48px;
@@ -1714,6 +1723,44 @@ img {
 .score-hero .rank-A { color: #8ff5dc; }
 .score-hero .rank-B { color: #9bc9ff; }
 .score-hero .rank-C { color: #c2c9d2; }
+.machine-best {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 6px 0 8px;
+  padding: 7px 20px;
+  background: linear-gradient(90deg, #142a40, #1f3a52, #142a40);
+  border: 1px solid #a48551;
+  border-radius: 7px;
+  text-align: left;
+}
+.machine-best.is-new {
+  border-color: #ffdc8c;
+  background: linear-gradient(90deg, #1d3450, #35536a, #1d3450);
+  box-shadow: 0 0 14px #ffcf6a55, inset 0 0 0 1px #ffdc8c44;
+}
+.machine-best-main { display: flex; align-items: baseline; gap: 12px; }
+.machine-best-main span { color: #a9bfd0; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+.machine-best-main strong { color: #ffe39a; font: 26px Cinzel; }
+.machine-best-main small { font: 14px Cinzel; color: #b9cad8; }
+.machine-best.is-new .machine-best-main strong { color: #fff4b0; text-shadow: 0 0 14px #ffbb5599; }
+.machine-best-holder { display: flex; align-items: center; gap: 8px; color: #a9bfd0; font-size: 13px; white-space: nowrap; }
+.machine-best-holder b { color: #e9f1f7; font-size: 16px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.machine-best-holder .rank { font-size: 26px; }
+.machine-best .rank-S { color: #fff4b0; }
+.machine-best .rank-A { color: #8ff5dc; }
+.machine-best .rank-B { color: #9bc9ff; }
+.machine-best .rank-C { color: #c2c9d2; }
+.machine-best-holder em {
+  font-style: normal;
+  color: #3a2408;
+  background: linear-gradient(#ffe5a1, #efc16d);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
 .score-note {
   color: #aebfcd;
   font-size: 13px;
@@ -1790,10 +1837,12 @@ img {
 .player-manager b { color: #ffe09a; }
 .player-manager input { width: 210px; padding: 11px 14px; color: #fff0ba; background: #0b1729; border: 1px solid #7d91a4; border-radius: 5px; font-size: 16px; }
 .player-manager button { padding: 11px 15px; color: #d9e8f1; border: 1px solid #728ba0; border-radius: 5px; }
+.player-manager .manager-del { border-color: #6d4a4f; color: #e39b9b; }
+.player-manager .manager-del:hover { border-color: #e39b9b; background: #5e2029; color: #ffe9e9; }
 .ranking-tabs { display: flex; justify-content: center; gap: 18px; margin: 20px 0 14px; }
 .ranking-caption { margin: 12px 0; color: #bcd0de; text-align: center; font-size: 15px; }
 .total-ranking, .single-ranking { display: grid; gap: 10px; }
-.total-rank-row { display: grid; grid-template-columns: 48px 220px 1fr; align-items: center; gap: 18px; padding: 15px 18px; border: 1px solid #405d74; background: #0b1a2cbb; border-radius: 7px; }
+.total-rank-row { display: grid; grid-template-columns: 48px 220px 1fr auto; align-items: center; gap: 18px; padding: 15px 18px; border: 1px solid #405d74; background: #0b1a2cbb; border-radius: 7px; }
 .total-rank-row.current, .single-rank-row.current { border-color: #d7b76e; }
 .rank-position { color: #ffe09a; font: 30px Cinzel; text-align: center; }
 .rank-player { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; }
@@ -1812,7 +1861,7 @@ img {
 .level-scores b { color: #f4e5bd; font-size: 17px; }
 .level-scores small { color: #aebfcd; font-size: 12px; }
 .level-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
-.single-rank-row { display: grid; grid-template-columns: 48px 170px 140px 60px 1fr; align-items: center; gap: 14px; padding: 13px 18px; border: 1px solid #405d74; background: #0b1a2cbb; border-radius: 7px; }
+.single-rank-row { display: grid; grid-template-columns: 48px 170px 140px 60px 1fr auto; align-items: center; gap: 14px; padding: 13px 18px; border: 1px solid #405d74; background: #0b1a2cbb; border-radius: 7px; }
 .single-rank-row > b { color: #e4edf3; font-size: 18px; }
 .single-rank-row > strong { color: #ffe09a; font: 27px Cinzel; }
 .mini-breakdown { color: #b8cbd8; font-size: 13px; text-align: right; }
@@ -1936,6 +1985,15 @@ img {
 .player-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0 20px; max-height: 190px; overflow: auto; }
 .player-chip { padding: 10px 16px; border: 1px solid #516d85; border-radius: 6px; background: #10243b; color: #d6e4ee; font-size: 17px; }
 .player-chip.active { border-color: #ffdc8c; background: #2b4a66; color: #ffe6a4; }
+.player-entry { display: inline-flex; align-items: stretch; border: 1px solid #516d85; border-radius: 6px; background: #10243b; overflow: hidden; }
+.player-entry.active { border-color: #ffdc8c; background: #2b4a66; }
+.player-entry .player-chip { border: 0; border-radius: 0; background: transparent; }
+.player-entry .player-chip.active { border: 0; background: transparent; }
+.player-entry .player-chip:hover { color: #ffe9b0; }
+.player-del { padding: 0 12px; border: 0; border-left: 1px solid #516d8580; background: transparent; color: #d98c8c; font-size: 16px; line-height: 1; }
+.player-del:hover { background: #7d3037; color: #ffe6e6; }
+.rank-del { padding: 6px 10px; border: 1px solid #6d4a4f; border-radius: 5px; background: transparent; color: #d98c8c; font-size: 14px; line-height: 1; }
+.rank-del:hover { border-color: #d98c8c; background: #7d3037; color: #ffe6e6; }
 .local-account-tag { margin-left: 8px; color: #9fb6c9; font-size: 12px; }
 .ranking-empty { margin: 28px auto 8px; padding: 22px 18px; border: 1px dashed #516d85; border-radius: 7px; color: #b9cad8; text-align: center; font-size: 16px; background: #0d1d31; }
 .player-create { display: flex; gap: 12px; justify-content: center; align-items: center; }
@@ -3624,6 +3682,38 @@ function switchPlayer(name) {
   persistRecords();
   return true;
 }
+function localLevelBest(level) {
+  let best = null;
+  for (const [name, book] of Object.entries(playerData.players)) {
+    if (name === LOCAL_ACCOUNT) continue;
+    const record = book?.[level];
+    if (!record || !Number.isFinite(record.score)) continue;
+    if (!best || record.score > best.score)
+      best = { name, score: record.score, rank: record.rank || scoreGrade(record.score) };
+  }
+  return best;
+}
+function deletePlayer(name) {
+  if (
+    !name ||
+    name === LOCAL_ACCOUNT ||
+    !Object.prototype.hasOwnProperty.call(playerData.players, name)
+  )
+    return false;
+  delete playerData.players[name];
+  if (playerData.active === name) {
+    if (!playerData.players[LOCAL_ACCOUNT]) playerData.players[LOCAL_ACCOUNT] = {};
+    playerData.active = LOCAL_ACCOUNT;
+    records = playerData.players[LOCAL_ACCOUNT];
+    unlocked = chapters.length;
+    currentLevel = 0;
+    try {
+      localStorage.removeItem("rustCrown.progress");
+    } catch {}
+  }
+  persistRecords();
+  return true;
+}
 let musicLevel = read("music", 28),
   soundLevel = read("sound", 48);
 let screen = "home",
@@ -4199,14 +4289,21 @@ function playerBadge() {
   const label = isLocalAccount() ? "本机账号 · 全关开放 · 不计排名" : "玩家 ID";
   return `<div class="home-player"><span class="hp-label">${label}</span><b class="hp-name">${escapeText(playerData.active)}</b><button class="hp-switch" data-action="players">切换 / 新建</button></div>`;
 }
+function playerChip(name) {
+  const active = name === playerData.active;
+  const chip = `<button class="player-chip ${active ? "active" : ""}" data-action="pickPlayer:${encodeURIComponent(name)}">${active ? "◆ " : ""}${escapeText(name)}${name === LOCAL_ACCOUNT ? " · 全关 / 不排名" : ""}</button>`;
+  if (name === LOCAL_ACCOUNT) return chip;
+  return `<span class="player-entry ${active ? "active" : ""}">${chip}<button class="player-del" data-action="askDeletePlayer:${encodeURIComponent(name)}" title="删除玩家「${escapeText(name)}」" aria-label="删除玩家「${escapeText(name)}」">✕</button></span>`;
+}
+let deleteReturn = "players";
 function showPlayerDialog() {
   if (dialog === "pause") returnDialog = "pause";
   else returnDialog = "";
   const names = Object.keys(playerData.players);
   modal(
     "players",
-    `<h2>玩家 ID</h2><p class="player-note">「本机账号」开放全部关卡、不计入排行榜；其他玩家 ID 独立记录战绩并参与排名。</p>
-    <div class="player-list">${names.map((name) => `<button class="player-chip ${name === playerData.active ? "active" : ""}" data-action="pickPlayer:${encodeURIComponent(name)}">${name === playerData.active ? "◆ " : ""}${escapeText(name)}${name === LOCAL_ACCOUNT ? " · 全关 / 不排名" : ""}</button>`).join("")}</div>
+    `<h2>玩家 ID</h2><p class="player-note">「本机账号」开放全部关卡、不计入排行榜；其他玩家 ID 独立记录战绩并参与排名。点击 ID 右侧的 ✕ 可删除该玩家。</p>
+    <div class="player-list">${names.map(playerChip).join("")}</div>
     <div class="player-create"><input id="newPlayerName" maxlength="12" placeholder="输入新玩家 ID（最多 12 字）" autocomplete="off" aria-label="新玩家 ID"><button class="btn primary" data-action="createPlayer">创建并进入</button></div>
     <div class="actions">${button("close", "完成")}</div>`,
   );
@@ -4218,6 +4315,31 @@ function showPlayerDialog() {
     }
   });
   setTimeout(() => input?.focus(), 40);
+}
+function showDeleteDialog(name) {
+  if (
+    !name ||
+    name === LOCAL_ACCOUNT ||
+    !Object.prototype.hasOwnProperty.call(playerData.players, name)
+  ) {
+    if (screen === "leaderboard") showLeaderboard();
+    else showPlayerDialog();
+    return;
+  }
+  const book = playerData.players[name] || {};
+  const cleared = Object.values(book).filter(isClearedRecord).length;
+  const scored = Object.values(book).filter((record) => record && Number.isFinite(record.score)).length;
+  const detail = scored
+    ? `该玩家已有 <b>${scored}</b> 关成绩${cleared ? `（其中 ${cleared} 关已通关）` : ""}。`
+    : "该玩家暂无战绩记录。";
+  modal(
+    "deletePlayer",
+    `<h2>删除玩家 ID</h2>
+    <p class="player-note">确定要删除玩家「<b>${escapeText(name)}</b>」吗？${detail}删除后该 ID 及其全部战绩会从本机永久移除，排行榜上不再显示，也无法再通过该 ID 找回记录。</p>
+    <div class="actions">${button("cancelDeletePlayer", "取消")}${button(`confirmDeletePlayer:${encodeURIComponent(name)}`, "确认删除", "danger")}</div>`,
+    "confirm-delete",
+  );
+  fx("warn");
 }
 function showHome(leaveOnline = true) {
   if (leaveOnline) disconnectOnline();
@@ -4258,7 +4380,10 @@ function heading(name, sub, back) {
 }
 function showLeaderboard() {
   const localNote = isLocalAccount() ? '<small class="local-account-tag">全关开放 · 不计入排名</small>' : "";
-  const playerManager = `<div class="player-manager"><span>当前玩家：<b>${escapeText(playerData.active)}</b>${localNote}</span><input id="playerName" maxlength="12" placeholder="输入玩家名字" aria-label="玩家名字"><button data-action="switchPlayer">切换 / 新建玩家</button></div>`;
+  const activeDelete = isLocalAccount()
+    ? ""
+    : `<button class="manager-del" data-action="askDeletePlayer:${encodeURIComponent(playerData.active)}" title="删除当前玩家 ID">删除该 ID</button>`;
+  const playerManager = `<div class="player-manager"><span>当前玩家：<b>${escapeText(playerData.active)}</b>${localNote}</span><input id="playerName" maxlength="12" placeholder="输入玩家名字" aria-label="玩家名字"><button data-action="switchPlayer">切换 / 新建玩家</button>${activeDelete}</div>`;
   const tabs = `<div class="ranking-tabs">${button("rankTab:total", "总分排名", leaderboardTab === "total" ? "primary" : "")}${button("rankTab:single", "单关排名", leaderboardTab === "single" ? "primary" : "")}</div>`;
   const rankedPlayers = Object.entries(playerData.players).filter(([name]) => name !== LOCAL_ACCOUNT);
   const emptyRanking =
@@ -4277,7 +4402,7 @@ function showLeaderboard() {
     content =
       `<div class="ranking-caption">每人七关最佳分相加 · 满分 ${chapters.length * 100}</div>` +
       (rows.length
-        ? `<div class="total-ranking">${rows.map((row, index) => `<article class="total-rank-row ${row.name === playerData.active ? "current" : ""}"><div class="rank-position">${index + 1}</div><div class="rank-player"><b>${escapeText(row.name)}</b><strong>${fmtScore(row.total)}<small> / ${chapters.length * 100}</small></strong><span class="rank rank-${row.grade}">${row.grade}</span></div><div class="level-scores">${row.levels.map((record, i) => `<div><span>${roman[i]}</span><b>${record ? fmtScore(record.score) : "—"}</b><small>${record?.rank || "未完成"}</small></div>`).join("")}</div></article>`).join("")}</div>`
+        ? `<div class="total-ranking">${rows.map((row, index) => `<article class="total-rank-row ${row.name === playerData.active ? "current" : ""}"><div class="rank-position">${index + 1}</div><div class="rank-player"><b>${escapeText(row.name)}</b><strong>${fmtScore(row.total)}<small> / ${chapters.length * 100}</small></strong><span class="rank rank-${row.grade}">${row.grade}</span></div><div class="level-scores">${row.levels.map((record, i) => `<div><span>${roman[i]}</span><b>${record ? fmtScore(record.score) : "—"}</b><small>${record?.rank || "未完成"}</small></div>`).join("")}</div><button class="rank-del" data-action="askDeletePlayer:${encodeURIComponent(row.name)}" title="删除玩家「${escapeText(row.name)}」" aria-label="删除玩家「${escapeText(row.name)}」">删除</button></article>`).join("")}</div>`
         : emptyRanking);
   } else {
     const rows = rankedPlayers
@@ -4287,7 +4412,7 @@ function showLeaderboard() {
     content =
       `<div class="level-tabs">${chapters.map((chapter, i) => `<button class="map-pick ${leaderboardLevel === i ? "active" : ""}" data-action="rankLevel:${i}">${roman[i]}<br>${chapter.name}</button>`).join("")}</div><div class="ranking-caption">${roman[leaderboardLevel]} · ${chapters[leaderboardLevel].name}　每人仅取本关最佳成绩</div>` +
       (rows.length
-        ? `<div class="single-ranking">${rows.map((row, index) => `<article class="single-rank-row ${row.name === playerData.active ? "current" : ""}"><span class="rank-position">${index + 1}</span><b>${escapeText(row.name)}</b><strong>${row.record ? fmtScore(row.record.score) : "—"}<small> / 100</small></strong><span class="rank rank-${row.record?.rank || "C"}">${row.record?.rank || "—"}</span><div class="mini-breakdown">${row.record?.items ? row.record.items.map((item) => `${item.name} ${fmtScore(item.points)}`).join(" · ") : "尚无本关成绩"}</div></article>`).join("")}</div>`
+        ? `<div class="single-ranking">${rows.map((row, index) => `<article class="single-rank-row ${row.name === playerData.active ? "current" : ""}"><span class="rank-position">${index + 1}</span><b>${escapeText(row.name)}</b><strong>${row.record ? fmtScore(row.record.score) : "—"}<small> / 100</small></strong><span class="rank rank-${row.record?.rank || "C"}">${row.record?.rank || "—"}</span><div class="mini-breakdown">${row.record?.items ? row.record.items.map((item) => `${item.name} ${fmtScore(item.points)}`).join(" · ") : "尚无本关成绩"}</div><button class="rank-del" data-action="askDeletePlayer:${encodeURIComponent(row.name)}" title="删除玩家「${escapeText(row.name)}」" aria-label="删除玩家「${escapeText(row.name)}」">删除</button></article>`).join("")}</div>`
         : emptyRanking);
   }
   showScreen(
@@ -5428,6 +5553,7 @@ function finish() {
   const won = game.ended.winner === 0;
   const record = records[currentLevel];
   const previousScore = record?.score || 0;
+  const previousMachineBest = localLevelBest(currentLevel);
   const fresh = !duel && !online.active && (!record || ratings[0].total > previousScore);
   if (!duel && !online.active) {
     let changed = false;
@@ -5446,6 +5572,19 @@ function finish() {
     if (!isLocalAccount()) unlocked = playerUnlocked(records);
     if (changed) persistRecords();
   }
+  const machineBest = chapters[currentLevel] ? localLevelBest(currentLevel) : null;
+  const newMachineBest =
+    !duel &&
+    !online.active &&
+    !!machineBest &&
+    machineBest.score === ratings[0].total &&
+    ratings[0].total > (previousMachineBest?.score ?? -1);
+  const bestLabel = chapters[currentLevel]
+    ? roman[currentLevel] + " " + chapters[currentLevel].name
+    : "";
+  const machineBestHtml = machineBest
+    ? `<div class="machine-best${newMachineBest ? " is-new" : ""}"><div class="machine-best-main"><span>本机最高纪录 · 上榜玩家</span><strong>${fmtScore(machineBest.score)}<small> / 100</small></strong></div><div class="machine-best-holder"><span>${escapeText(bestLabel)} · 保持者</span><b>${escapeText(machineBest.name)}</b><span class="rank rank-${machineBest.rank}">${machineBest.rank}</span>${newMachineBest ? "<em>新纪录</em>" : ""}</div></div>`
+    : `<div class="machine-best empty"><div class="machine-best-main"><span>本机最高纪录 · 上榜玩家</span><strong>—</strong></div><div class="machine-best-holder"><span>${escapeText(bestLabel)} · 尚无玩家留下成绩</span></div></div>`;
   const name = online.active
     ? game.ended.winner === online.seat
       ? "你赢得了对局"
@@ -5506,6 +5645,7 @@ function finish() {
       "</p>" +
       resultFeedback +
       scoreHero +
+      machineBestHtml +
       '<div class="score-breakdown">' +
       rows +
       '</div><div class="score-note">五项各 20 分，合计 100 分 · S≥90 / A≥80 / B≥70 / C&lt;70</div>' +
@@ -5592,6 +5732,35 @@ function dispatch(id) {
       else closeModal();
       break;
     }
+    case "askDeletePlayer": {
+      let name = arg || "";
+      try {
+        name = decodeURIComponent(name);
+      } catch {}
+      deleteReturn = screen === "leaderboard" ? "leaderboard" : "players";
+      showDeleteDialog(name);
+      break;
+    }
+    case "cancelDeletePlayer":
+      if (deleteReturn === "leaderboard") showLeaderboard();
+      else showPlayerDialog();
+      break;
+    case "confirmDeletePlayer": {
+      let name = arg || "";
+      try {
+        name = decodeURIComponent(name);
+      } catch {}
+      if (deletePlayer(name)) {
+        notify("已删除玩家「" + name + "」");
+        if (deleteReturn === "leaderboard") showLeaderboard();
+        else showPlayerDialog();
+      } else {
+        notify("无法删除该玩家");
+        if (deleteReturn === "leaderboard") showLeaderboard();
+        else showPlayerDialog();
+      }
+      break;
+    }
     case "onlineLobby":
       showOnline();
       break;
@@ -5650,7 +5819,11 @@ function dispatch(id) {
       break;
     case "close":
       if (returnDialog === "pause") pause();
-      else closeModal();
+      else {
+        const fromDialog = dialog;
+        closeModal();
+        if (fromDialog === "players" && screen === "home") showHome(false);
+      }
       break;
     case "full":
       if (document.fullscreenElement) document.exitFullscreen();
@@ -5811,6 +5984,7 @@ document.addEventListener("keydown", (e) => {
   if (e.repeat) return;
   if (e.key === "Escape") {
     if (["help", "sound", "credits", "players"].includes(dialog)) dispatch("close");
+    else if (dialog === "deletePlayer") dispatch("cancelDeletePlayer");
     else if (dialog === "pause") closeModal();
     else if (!dialog && screen === "battle") {
       if (selected || skill !== null) cancelAction();

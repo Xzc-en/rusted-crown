@@ -1,62 +1,35 @@
-# Asset manifest
+# Game assets and attributions
 
-The supplied `assets.zip` has been extracted to `assets/`. All 42 filenames embedded in `index.html` as `window.PACK` entries have matching files in that directory. The archive also included `ice.svg`, which is preserved but is not referenced by the current page.
+The current desktop source uses the 42 embedded resources extracted into `assets/`; the same resources are mapped by `js/00_pack.js`. The standalone browser and mobile editions embed their resources for offline use. Attribution is stated in the game credits and the final slide of the presentation.
 
-## PNG files
+## Images (26 files)
 
-| File | Use |
-|---|---|
-| `assets/archer0.png`, `assets/archer1.png` | Base archer art used by the generated unit sprites |
-| `assets/castle0.png`, `assets/castle1.png` | Castle/building art and the siege-unit icon |
-| `assets/chest.png` | Skill-box art |
-| `assets/cliff.png` | Cliff/terrain art |
-| `assets/coin.png` | Currency icon |
-| `assets/crown.png` | Crown/logo and boss icon |
-| `assets/dawn.png` | Chapter backdrop |
-| `assets/gemRed.png` | Skill icon |
-| `assets/guard0.png`, `assets/guard1.png` | Base guard art; also used as the base for several generated unit sprites |
-| `assets/gun0.png`, `assets/gun1.png` | Base siege-gun art |
-| `assets/helmet.png` | Unit/UI icon |
-| `assets/hill.png` | Included in the embedded pack; not referenced elsewhere in the current HTML |
-| `assets/ice.png` | Freeze-skill icon |
-| `assets/potionRed.png` | Healing icon |
-| `assets/scroll.png` | Guide icon |
-| `assets/shield.png` | Guard/defense icon |
-| `assets/sword.png` | Attack icon |
-| `assets/tent0.png`, `assets/tent1.png` | Camp art |
-| `assets/tome.png` | Guide icon |
-| `assets/valley.png` | Chapter backdrop |
-| `assets/winter.png` | Winter chapter backdrop |
+`archer0.png`, `archer1.png`, `castle0.png`, `castle1.png`, `chest.png`, `cliff.png`, `coin.png`, `crown.png`, `dawn.png`, `gemRed.png`, `guard0.png`, `guard1.png`, `gun0.png`, `gun1.png`, `helmet.png`, `hill.png`, `ice.png` (SVG data is stored as `ice.svg` in the modular source), `potionRed.png`, `scroll.png`, `shield.png`, `sword.png`, `tent0.png`, `tent1.png`, `tome.png`, `valley.png`, `winter.png`.
 
-### Generated unit sprites
+- **Landscapes:** CraftPix.net, [Nature Landscape Pixel Background](https://opengameart.org/content/nature-landscape-pixel-background) and [Snowy Summits](https://opengameart.org/content/snowy-summits-pixel-art-winter-background), under [OGA-BY 3.0](https://opengameart.org/content/oga-by-30-faq). Used for chapter backgrounds; recolored, cropped, and recomposited. The project attribution is by asset pack, not a per-file provenance map.
+- **Icons and unit/building art:** Ravenmore, [Fantasy Icon Pack](https://opengameart.org/content/fantasy-icon-pack-by-ravenmore-0), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Used for game pieces, terrain, skills, and UI icons; displayed at proportional sizes.
 
-`guard`, `archer`, `gun`, `rider`, `medic`, `boss`, `ram`, and `gate` variants are assembled as SVG data URLs by the HTML. They are not separate PNG filenames to provide; the generated SVGs refer to the base art listed above.
+The `rider`, `medic`, `boss`, `ram`, and `gate` variants are composed from base art by the game code; they are not separately downloaded image files.
 
-## Required audio files
+## Music (2 files)
 
-### Music
+- `bard.mp3` — RandomMind, [The Bard’s Tale](https://opengameart.org/content/medieval-the-bards-tale).
+- `march.mp3` — Eldritch Grim, [Epic March Loop](https://opengameart.org/content/epic-march-loop).
 
-- `assets/bard.mp3` — menu/overworld track
-- `assets/march.mp3` — battle track
+Both tracks are attributed as [CC0](https://creativecommons.org/publicdomain/zero/1.0/) in the project credits and were converted to the included audio format.
 
-### Sound effects
+## Sound effects (12 files)
 
-- `assets/bow.wav`
-- `assets/cannon.wav`
-- `assets/choose.wav`
-- `assets/fail.wav`
-- `assets/hurt.wav`
-- `assets/smash.wav`
-- `assets/step.wav`
-- `assets/sword.wav`
-- `assets/tap.wav`
-- `assets/treasure.wav`
-- `assets/warn.wav`
-- `assets/win.wav`
+`bow.wav`, `cannon.wav`, `choose.wav`, `fail.wav`, `hurt.wav`, `smash.wav`, `step.wav`, `sword.wav`, `tap.wav`, `treasure.wav`, `warn.wav`, `win.wav`.
 
-The audio loader builds these paths from the track/effect keys referenced in the source.
+Source: SubspaceAudio, [512 Sound Effects](https://opengameart.org/content/512-sound-effects-8-bit-style), attributed as [CC0](https://creativecommons.org/publicdomain/zero/1.0/); converted to the included audio format.
 
-## Other supplied files
+## Fonts and license texts
 
-- `assets/brush.woff2` and `assets/cinzel.ttf` — standalone font files; the page also embeds these fonts directly in its CSS.
-- `assets/ice.svg` — supplemental vector asset included in the archive; the current HTML does not reference it.
+- `brush.woff2` — Ma Shan Zheng; [project source](https://github.com/googlefonts/mashanzheng).
+- `cinzel.ttf` — Cinzel; [project source](https://github.com/NDISCOVER/Cinzel).
+- Both fonts are distributed under [SIL Open Font License 1.1](https://openfontlicense.org/). License texts are included in `OFL-LICENSES.txt`, `brush-OFL.txt`, and `cinzel-OFL.txt`.
+
+## Additional retained files
+
+`icon.png`, `landscape.png`, and the prior `ice.png` are retained from an earlier asset bundle; the current modular source maps the packed freeze icon to `assets/ice.svg`. `ice.svg` is included in the current 42-resource source set.

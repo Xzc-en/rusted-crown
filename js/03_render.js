@@ -1,4 +1,3 @@
-
 "use strict";
 
 const sprites = {};
@@ -345,4 +344,3 @@ function paintMap(canvas, s, state = {}) {
     stroke(ctx, x + 3, y + 3, TW - 6, TH - 6, p === hover ? "#fff5d6" : "#ffdd7a", 3);
   }
 }
-
