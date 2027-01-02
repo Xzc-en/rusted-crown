@@ -8,11 +8,14 @@ if errorlevel 1 (
   exit /b 1
 )
 set ROOT=%~dp0
-emcc -std=c++17 -O3 -I"%ROOT%core" "%ROOT%core\rusted_core.cpp" ^
+emcc -std=c++17 -O3 -I"%ROOT%core\include" ^
+  "%ROOT%core\src\board.cpp" ^
+  "%ROOT%core\src\combat.cpp" ^
+  "%ROOT%core\src\wasm_api.cpp" ^
   -s WASM=1 ^
   -s MODULARIZE=1 ^
   -s "EXPORT_NAME='createRustedCore'" ^
-  -s "EXPORTED_FUNCTIONS=['_rc_distance','_rc_on_board','_rc_entry_cost','_rc_is_in_shot_line','_rc_attack_damage','_rc_apply_damage','_rc_remaining_hp','_rc_remaining_shield','_rc_absorbed','_rc_dealt','_malloc','_free']" ^
+  -s "EXPORTED_FUNCTIONS=['_rc_distance','_rc_on_board','_rc_entry_cost','_rc_is_in_shot_line','_rc_attack_damage','_rc_remaining_hp','_rc_remaining_shield','_rc_absorbed','_rc_dealt']" ^
   -s "EXPORTED_RUNTIME_METHODS=['cwrap']" ^
   -s ENVIRONMENT=web ^
   -o "%ROOT%core\rusted-core.js"

@@ -10,4 +10,4 @@ cmake --build build-native --config Release
 ctest --test-dir build-native -C Release --output-on-failure
 ```
 
-PowerShell scripts are also provided in `scripts/`.
+Windows scripts are also provided in `build_native.bat` and `build_wasm.bat`. PowerShell equivalents are in `tools/scripts/`.
