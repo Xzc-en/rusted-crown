@@ -5,7 +5,9 @@
   "description": "《锈铁王冠》CS101A Final Project —— 回合制战棋游戏与局域网联机服务器",
   "scripts": {
     "start": "node server.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "test:core": "build_native.bat",
+    "build:wasm": "build_wasm.bat"
   },
   "engines": {
     "node": ">=18"

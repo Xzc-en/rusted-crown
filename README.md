@@ -46,7 +46,50 @@
 
 ## 本地检查
 
-运行 `npm run check`，检查服务器与前端 JavaScript 文件的语法。
+运行 `npm run check`，检查服务器与前端 JavaScript 文件的语法。运行 `npm run test:core` 可编译并执行原生 C++ 核心测试。
+
+## 构建与运行环境
+
+- 浏览器版本：使用支持现代 JavaScript、Canvas 2D 和 WebSocket 的桌面或移动浏览器。
+- 本地服务器：Node.js 18 或更高版本；服务器无第三方运行时依赖。
+- 原生 C++：C++17 编译器和 CMake 3.20 或更高版本。
+- WebAssembly：配置 Emscripten SDK；浏览器模块不需要额外运行时库。
+
+### 原生 C++ 与测试
+
+Visual Studio 2022 的 CMake 工作流：
+
+```bat
+cmake -S . -B build-native -G "Visual Studio 17 2022"
+cmake --build build-native --config Release
+ctest --test-dir build-native -C Release --output-on-failure
+```
+
+项目内已提供 Windows 原生入口：
+
+```bat
+build_native.bat
+```
+
+### WebAssembly
+
+先安装并激活 Emscripten SDK，再运行：
+
+```bat
+build_wasm.bat
+```
+
+产物为 `core/rusted-core.js` 和 `core/rusted-core.wasm`。若未生成或加载失败，页面会回退到桥接中的 JavaScript 规则实现。
+
+PowerShell 工作流位于 `tools/scripts/build-native.ps1`、`tools/scripts/build-wasm.ps1` 和 `tools/scripts/serve.ps1`。
+
+## 使用提示
+
+- 首次试玩可选择「本机账号」，直接开放全部七章，无需依次解锁。
+- 第一章可跟随金色引导或随时跳过；引导阅读时回合计时暂停。
+- 优先留意河流、岩浆、山壁与技能盒对移动和射界的影响。
+- 单人战役可使用悔棋；联机或同屏对战不以撤销保证权威局面为准。
+- 联机演示应在局域网内启动 `node server.js`，双方通过主机地址进入，不建议直接双击 HTML 建立联机。
 
 ## 汇报与展示材料
 
